@@ -1,10 +1,10 @@
-
 html {
   scroll-behavior: smooth;
 }
 
-#whats-here, #about {
-  scroll-margin-top: 80px; 
+#whats-here,
+#about {
+  scroll-margin-top: 80px;
 }
 
 * {
@@ -12,8 +12,9 @@ html {
   padding: 0;
   box-sizing: border-box;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  
+
 }
+
 :root {
   --bg-color: #0b0b13;
   --text-primary: #ffffff;
@@ -21,40 +22,65 @@ html {
   --accent-cyan: #38bdf8;
   --accent-green: #a3e635;
   --line-color: rgba(255, 255, 255, 0.1);
-  --site-max-width: 1200px; 
+  --site-max-width: 1200px;
   --site-padding: 0 2rem;
 }
 
 
+/* 1. Root colors defining */
+:root {
+  --violet: #7C5CFF;
+  --cyan: #00D4FF;
+  --lime: #C6FF5C;
+  --ink: #F4F3F0;
+}
 
-body, a, button, input, select, textarea {
+/* 2. Keyframes Animation (Yeh missing tha) */
+@keyframes hue {
+  0% {
+    background-position: 0% center;
+  }
+  100% {
+    background-position: 300% center;
+  }
+}
+
+/* 3. Class styling */
+.gradient-text {
+  background-image: linear-gradient(90deg, var(--violet), var(--cyan), var(--lime), var(--violet));
+  background-size: 300% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+  display: inline-block;
+  animation: hue 6s linear infinite;
+}
+
+body,
+a,
+button,
+input,
+select,
+textarea {
   cursor: none !important;
 }
 
-/* body {
-  background-color: var(--bg-color);
-  color: var(--text-primary);
-  min-height: 100vh;
-  overflow-x: hidden;
-  position: relative;
-} */
-
 body {
-  padding-top: 80px;
-  background-color: #0b0b10;
+  padding-top: 30px;
+  background-color: #08080C;
   color: #ffffff;
   font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
-
-
 #preloader {
   position: fixed;
   top: 0;
   left: 0;
   width: 100%;
   height: 100vh;
-  background-color: #0b0b0e; /* Screen background */
-  z-index: 99999;           /* Sabse upar rahega */
+  background-color: #08080C;
+  /* Screen background */
+  z-index: 99999;
+  /* Sabse upar rahega */
   display: flex;
   justify-content: center;
   align-items: center;
@@ -79,13 +105,11 @@ body {
   letter-spacing: 4px;
   margin-bottom: 15px;
   font-family: sans-serif;
-  
+
   /* Progressive Color Fill effect using Background Clip */
-  background: linear-gradient(
-    90deg, 
-    #a3ff12 var(--loader-progress, 0%), 
-    rgba(255, 255, 255, 0.2) var(--loader-progress, 0%)
-  );
+  background: linear-gradient(90deg,
+      #a3ff12 var(--loader-progress, 0%),
+      rgba(255, 255, 255, 0.2) var(--loader-progress, 0%));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -101,7 +125,8 @@ body {
 .progress-bar {
   width: 0%;
   height: 100%;
-  background: linear-gradient(90deg, #38b6ff, #a3ff12); /* Gradient bar */
+  background: linear-gradient(90deg, #38b6ff, #a3ff12);
+  /* Gradient bar */
   transition: width 0.1s linear;
 }
 
@@ -112,6 +137,7 @@ body {
   margin-top: 10px;
   font-family: monospace;
 }
+
 .bg-graphic {
   position: absolute;
   top: 0;
@@ -124,7 +150,6 @@ body {
 }
 
 /* --- CUSTOM CURSOR STYLES --- */
-
 .cursor-dot {
   width: 4px;
   height: 4px;
@@ -185,8 +210,8 @@ body {
   z-index: 1000;
   background-color: #0b0b12;
   border-bottom: 1px solid var(--line-color);
-  background-color: rgba(11, 11, 18, 0.75); 
-  backdrop-filter: blur(10px);              
+  background-color: rgba(11, 11, 18, 0.75);
+  backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
 }
 
@@ -267,7 +292,7 @@ body {
   justify-content: space-between;
   align-items: center;
   position: relative;
-  min-height: 80vh;            
+  min-height: 80vh;
 }
 
 .hero-content {
@@ -307,11 +332,11 @@ body {
   margin-bottom: 1.8rem;
 }
 
-.gradient-text {
-  background: linear-gradient(98deg, #7365FF, #38bdf8);
+/* .gradient-text {
+  background: linear-gradient(98deg, #7ac500, #38bdf8);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
-}
+} */
 
 /* Paragraph Subtext */
 .hero-subtext {
@@ -358,20 +383,21 @@ body {
 .btn-secondary:hover {
   border-color: #44445c;
 }
+
 #webgl-container {
   position: absolute;
   top: 60%;
-  right: 0;                 
+  right: 0;
   transform: translateY(-50%);
   width: 50vw;
-  max-width: 580px;            
+  max-width: 580px;
   height: 580px;
- 
-  aspect-ratio: 1 / 1;         
-  max-height: 520px;           
-  
-  z-index: 0; 
-  pointer-events: none; 
+
+  aspect-ratio: 1 / 1;
+  max-height: 520px;
+
+  z-index: 0;
+  pointer-events: none;
 }
 
 #webgl-container canvas {
@@ -392,19 +418,21 @@ body {
   border-top: 1px solid rgba(255, 255, 255, 0.1);
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
+
 .marquee {
   display: flex;
   width: max-content;
   flex-shrink: 0;
   animation: scrollInfinite 25s linear infinite;
 }
+
 .marquee-group {
   display: flex;
   align-items: center;
   gap: 2rem;
   padding-right: 2rem;
   flex-shrink: 0;
-  min-width: 100vw; 
+  min-width: 100vw;
 }
 
 
@@ -420,12 +448,12 @@ body {
   letter-spacing: 1px;
   padding: 0 20px;
   cursor: pointer;
-  transition: color 0.3s ease; 
+  transition: color 0.3s ease;
 }
 
 
 .marquee .hl:hover {
-  color: #00d8ff; 
+  color: #00d8ff;
 }
 
 
@@ -441,8 +469,9 @@ body {
   0% {
     transform: translateX(0);
   }
+
   100% {
-    transform: translateX(-50%); 
+    transform: translateX(-50%);
   }
 }
 
@@ -459,6 +488,7 @@ body {
   padding: 3rem 0;
   box-sizing: border-box;
 }
+
 .fc-container {
   max-width: var(--site-max-width);
   margin: 0 auto;
@@ -496,15 +526,16 @@ body {
 .fc-cards-wrapper {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 0;                             
+  gap: 0;
   width: 100%;
   margin-top: 40px;
-  
-  background-color: #0d1117;        
-  border: 1px solid #1e1e2d;          
-  border-radius: 16px;                
-  overflow: hidden;                  
+
+  background-color: #0d1117;
+  border: 1px solid #1e1e2d;
+  border-radius: 16px;
+  overflow: hidden;
 }
+
 /* Individual Card Setup */
 .fc-card {
   position: relative;
@@ -514,11 +545,11 @@ body {
   flex-direction: column;
   justify-content: space-between;
   box-sizing: border-box;
-  overflow: hidden; 
+  overflow: hidden;
   cursor: pointer;
   min-height: 300px;
   transition: background-color 0.3s ease;
-  
+
   --mouse-x: 50%;
   --mouse-y: 50%;
 }
@@ -540,11 +571,9 @@ body {
   left: 0;
   width: 100%;
   height: 100%;
-  background: radial-gradient(
-    240px circle at var(--mouse-x) var(--mouse-y), 
-    rgba(168, 85, 247, 0.12), 
-    transparent 70%
-  );
+  background: radial-gradient(240px circle at var(--mouse-x) var(--mouse-y),
+      rgba(168, 85, 247, 0.12),
+      transparent 70%);
   opacity: 0;
   transition: opacity 0.3s ease;
   pointer-events: none;
@@ -580,14 +609,30 @@ body {
   transform: rotate(0deg) scale(1);
 }
 
-.fc-box-1 { background: #24203F; }
-.fc-box-2 { background: #12323F; }
-.fc-box-3 { background: #303827; }
+.fc-box-1 {
+  background: #24203F;
+}
+
+.fc-box-2 {
+  background: #12323F;
+}
+
+.fc-box-3 {
+  background: #303827;
+}
 
 /* Icon Animations on Hover */
-.fc-card:hover .fc-box-1 { transform: scale(1.1) rotate(-10deg) skewX(-3deg); }
-.fc-card:hover .fc-box-2 { transform: scale(1.1) rotate(8deg) skewY(2deg); }
-.fc-card:hover .fc-box-3 { transform: scale(1.1) rotate(-8deg) skewX(2deg); }
+.fc-card:hover .fc-box-1 {
+  transform: scale(1.1) rotate(-10deg) skewX(-3deg);
+}
+
+.fc-card:hover .fc-box-2 {
+  transform: scale(1.1) rotate(8deg) skewY(2deg);
+}
+
+.fc-card:hover .fc-box-3 {
+  transform: scale(1.1) rotate(-8deg) skewX(2deg);
+}
 
 .fc-shape-diamond {
   width: 8px;
@@ -681,7 +726,7 @@ body {
 
   .fc-card:not(:last-child) {
     border-right: none;
-    border-bottom: 1px solid #1e1e2d; 
+    border-bottom: 1px solid #1e1e2d;
   }
 
   /* .hero-container {
@@ -704,7 +749,7 @@ body {
 /* ================= WHO'S BEHIND THIS SECTION ================= */
 .wb-section {
   width: 100%;
-  background-color: #0B0B10;
+  background-color: #08080C;
   padding: 4rem 0;
   box-sizing: border-box;
 }
@@ -777,9 +822,9 @@ body {
   border-radius: 0.5rem;
   cursor: pointer;
   background: #0B0B10;
-  transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1), 
-              background-color 0.3s ease,
-              border-color 0.3s ease;
+  transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1),
+    background-color 0.3s ease,
+    border-color 0.3s ease;
 }
 
 .wb-card:hover {
@@ -822,10 +867,10 @@ body {
 
 
 .cta-card {
- background: radial-gradient(circle at 20% 0%, #302857 0%, #15151D 65%, #15151D);
+  background: radial-gradient(circle at 20% 0%, #302857 0%, #15151D 65%, #15151D);
   border: 1px solid #1f2937;
   border-radius: 16px;
-  padding: 3.5rem 2rem;                     
+  padding: 3.5rem 2rem;
   text-align: center;
   width: 100%;
   box-sizing: border-box;
@@ -846,14 +891,15 @@ body {
 
 .cta-wrapper {
   width: 100%;
-  max-width: var(--site-max-width, 1200px); 
-  margin: 5rem auto;                        
-  padding: var(--site-padding, 0 2rem);      
+  max-width: var(--site-max-width, 1200px);
+  margin: 5rem auto;
+  padding: var(--site-padding, 0 2rem);
   box-sizing: border-box;
 
 }
+
 .cta-title {
-  font-size: 2.25rem;                      
+  font-size: 2.25rem;
   font-weight: 750;
   color: #ffffff;
   margin: 0 0 1rem 0;
@@ -871,7 +917,7 @@ body {
 /* Button Alignment & Styling */
 .btn-gradient {
   display: inline-block;
- background: linear-gradient(135deg, #7166FF, #38bdf8);
+  background: linear-gradient(135deg, #7166FF, #38bdf8);
   color: #0c0b0b;
   font-weight: 600;
   font-size: 0.95rem;
@@ -891,18 +937,16 @@ body {
   .cta-wrapper {
     margin: 3rem auto;
   }
-  
+
   .cta-card {
     padding: 2.5rem 1.25rem;
   }
 
   .cta-title {
-    font-size: 1.65rem;                     
+    font-size: 1.65rem;
   }
 
   .cta-desc {
     font-size: 0.9rem;
   }
 }
-
-
