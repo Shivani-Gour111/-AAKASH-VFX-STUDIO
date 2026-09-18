@@ -316,3 +316,17 @@ window.addEventListener("load", () => {
     }
   }, 15);
 });
+// Maan lijiye aapka function kuch aisa hai:
+function handleLogin(event) {
+    event.preventDefault();
+
+    // Yahan aapka login check hota hai...
+    let isValidUser = true; // (Aapka API ya logic)
+
+    if (isValidUser) {
+        // ✅ Yeh raha wo code, ise yahan paste kar dena hai:
+        window.location.href = "my-profile.html";
+    } else {
+        alert("Galat email ya password!");
+    }
+}

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile Dashboard</title>
+   <link rel="stylesheet" href="student.css" />
+    <link rel="stylesheet" href="home.css" />
+     <link rel="stylesheet" href="Cs_Ll.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap"
+        rel="stylesheet">
+</head>
+<body>
+       
+
+    <div class="cursor-dot"></div>
+    <div class="cursor-outline">
+        <span class="cursor-text"></span>
+    </div>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="profile-card">
+                <div class="avatar-container">
+                    <div class="avatar">R</div>
+                    <div class="edit-badge">✏️</div>
+                </div>
+                <h3>Riya Patel</h3>
+                <p>Student since Aug 2026</p>
+                <div class="verified-badge">✓ Phone Verified</div>
+                
+                <div class="stats-row">
+                    <div class="stat-box">
+                        <h4>2</h4>
+                        <span>ENROLLED</span>
+                    </div>
+                    <div class="stat-box">
+                        <h4>18</h4>
+                        <span>CLASSES</span>
+                    </div>
+                    <div class="stat-box">
+                        <h4>50%</h4>
+                        <span>PROGRESS</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="nav-menu">
+                <div class="nav-item active">👤 Personal Info</div>
+                <div class="nav-item">📚 My Enrollments</div>
+                <div class="nav-item">🔒 Security</div>
+                <div class="nav-item">🚪 Back to Dashboard</div>
+            </div>
+        </div>
+
+        <!-- Main Dashboard Content -->
+        <div class="main-content">
+            <div class="header-title">
+                <h1>My Profile</h1>
+                <p>Manage your personal details, enrollments, and account security.</p>
+            </div>
+
+            <!-- Personal Information Section -->
+            <div class="section-card">
+                <div class="section-header">
+                    <h2>Personal Information</h2>
+                    <a href="#" class="edit-link">Edit</a>
+                </div>
+                <div class="form-grid">
+                    <div class="input-group">
+                        <label>FULL NAME</label>
+                        <input type="text" value="Riya Patel">
+                    </div>
+                    <div class="input-group">
+                        <label>EMAIL ADDRESS</label>
+                        <input type="email" value="riya.patel@example.com">
+                    </div>
+                    <div class="input-group">
+                        <label>PHONE NUMBER</label>
+                        <input type="text" value="+91 98765 43210">
+                        <span class="otp-verified">✓ Verified via OTP</span>
+                    </div>
+                    <div class="input-group">
+                        <label>CITY</label>
+                        <input type="text" value="Rajkot, Gujarat">
+                    </div>
+                </div>
+            </div>
+
+            <!-- My Enrollments Section -->
+            <div class="section-card">
+                <div class="section-header">
+                    <h2>My Enrollments</h2>
+                </div>
+                <div class="enrollment-list">
+                    <div class="enrollment-item">
+                        <div class="enrollment-info">
+                            <div class="dot active"></div>
+                            <div class="enrollment-details">
+                                <h4>Live Classes — Unreal Engine Environment Design</h4>
+                                <p>3-Month Batch • Started 12 Aug 2026 • 18/36 sessions done</p>
+                            </div>
+                        </div>
+                        <span class="badge-status active">ACTIVE</span>
+                    </div>
+
+                    <div class="enrollment-item">
+                        <div class="enrollment-info">
+                            <div class="dot completed"></div>
+                            <div class="enrollment-details">
+                                <h4>Online Course — 3ds Max Fundamentals</h4>
+                                <p>Self-Paced • Purchased 2 Jul 2026 • Completed</p>
+                            </div>
+                        </div>
+                        <span class="badge-status completed">COMPLETED</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Account Security Section -->
+            <div class="section-card">
+                <div class="section-header">
+                    <h2>Account Security</h2>
+                </div>
+                
+                <div class="security-row">
+                    <div class="security-info">
+                        <h4>Password</h4>
+                        <p>Last changed 3 months ago</p>
+                    </div>
+                    <button class="btn">Change Password</button>
+                </div>
+
+                <div class="security-row">
+                    <div class="security-info">
+                        <h4>Phone Verification</h4>
+                        <p>+91 98765 43210 — verified via OTP</p>
+                    </div>
+                    <button class="btn">Update Number</button>
+                </div>
+
+                <div class="security-row">
+                    <div class="security-info">
+                        <h4>Login Sessions</h4>
+                        <p>2 active devices</p>
+                    </div>
+                    <button class="btn">Manage Devices</button>
+                </div>
+
+                <div class="security-row">
+                    <div class="security-info">
+                        <h4>Delete Account</h4>
+                        <p>Permanently remove your account and data</p>
+                    </div>
+                    <button class="btn btn-danger">Delete Account</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="globe.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

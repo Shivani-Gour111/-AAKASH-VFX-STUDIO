@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login</title>
+<style>
+  :root {
+    --bg: #0B0714;
+    --card-bg: #15101F;
+    --ink: #F3F1F8;
+    --ink-soft: #9C93B0;
+    --ink-faint: #6B6280;
+    --border: #2C2540;
+    --accent-a: #7C6BF0;
+    --accent-b: #4F8CF0;
+    --accent-soft: rgba(124, 107, 240, 0.14);
+    --error: #F0708A;
+    --success: #8DE0B3;
+    --shadow: rgba(79, 60, 160, 0.35);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+      radial-gradient(circle at 15% -10%, rgba(124,107,240,0.22), transparent 45%),
+      radial-gradient(circle at 90% 15%, rgba(79,140,240,0.16), transparent 42%),
+      radial-gradient(circle at 50% 110%, rgba(124,107,240,0.10), transparent 50%),
+      var(--bg);
+    font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 16px;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 400px;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 40px 34px 34px;
+    box-shadow: 0 30px 70px var(--shadow);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card::before {
+    content: "";
+    position: absolute;
+    top: -60px;
+    right: -60px;
+    width: 160px;
+    height: 160px;
+    background: radial-gradient(circle, rgba(124,107,240,0.25), transparent 70%);
+    pointer-events: none;
+  }
+
+  /* Home Link Button Styling */
+  .home-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: var(--ink-soft);
+    text-decoration: none;
+    font-weight: 600;
+    margin-bottom: 18px;
+    transition: color .2s ease;
+  }
+  .home-btn:hover {
+    color: #C9BFFA;
+  }
+
+  .logo-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent-a), var(--accent-b));
+    margin-bottom: 20px;
+    box-shadow: 0 0 16px rgba(124,107,240,0.65);
+  }
+
+  h1 {
+    font-size: 25px;
+    line-height: 1.3;
+    margin: 0 0 6px;
+    letter-spacing: -0.015em;
+    font-weight: 700;
+  }
+
+  .sub {
+    color: var(--ink-soft);
+    font-size: 14px;
+    margin: 0 0 26px;
+  }
+
+  /* Tabs */
+  .tabs {
+    display: flex;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 4px;
+    margin-bottom: 24px;
+    position: relative;
+  }
+  .tab-indicator {
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    width: calc(50% - 4px);
+    height: calc(100% - 8px);
+    background: linear-gradient(135deg, var(--accent-a), var(--accent-b));
+    border-radius: 8px;
+    transition: transform .25s cubic-bezier(.4,0,.2,1);
+    z-index: 0;
+  }
+  .tab-indicator.right { transform: translateX(100%); }
+  .tab-btn {
+    flex: 1;
+    position: relative;
+    z-index: 1;
+    background: none;
+    border: none;
+    padding: 9px 0;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--ink-soft);
+    cursor: pointer;
+    border-radius: 8px;
+    transition: color .2s ease;
+  }
+  .tab-btn.active { color: #fff; }
+
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  .field { margin-bottom: 18px; }
+
+  label {
+    display: block;
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin-bottom: 6px;
+  }
+
+  .input-wrap {
+    position: relative;
+  }
+
+  input {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: rgba(255,255,255,0.02);
+    color: var(--ink);
+    font-size: 15px;
+    outline: none;
+    transition: border-color .15s ease, box-shadow .15s ease;
+  }
+
+  input::placeholder { color: var(--ink-faint); }
+
+  input:focus {
+    border-color: var(--accent-a);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+
+  input.error { border-color: var(--error); }
+
+  .toggle-pw {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: var(--ink-soft);
+    font-size: 12px;
+    cursor: pointer;
+    font-weight: 600;
+    padding: 4px;
+  }
+  .toggle-pw:hover { color: var(--ink); }
+
+  .err-msg {
+    color: var(--error);
+    font-size: 12.5px;
+    margin-top: 6px;
+    display: none;
+  }
+  .err-msg.show { display: block; }
+
+  .row-between {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: -6px 0 22px;
+  }
+
+  .remember {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .remember input[type="checkbox"] {
+    width: 15px;
+    height: 15px;
+    accent-color: var(--accent-a);
+    padding: 0;
+    cursor: pointer;
+  }
+
+  .forgot {
+    font-size: 13px;
+    color: #C9BFFA;
+    text-decoration: none;
+    font-weight: 600;
+    background: none;
+    border: none;
+    cursor: pointer;
+  }
+  .forgot:hover { text-decoration: underline; }
+
+  .otp-row { display: flex; gap: 10px; }
+  .otp-row input { flex: 1; }
+
+  .otp-send-btn {
+    white-space: nowrap;
+    padding: 0 16px;
+    border-radius: 10px;
+    border: 1px solid var(--accent-a);
+    background: transparent;
+    color: #C9BFFA;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .15s ease;
+  }
+  .otp-send-btn:hover:not(:disabled) { background: var(--accent-soft); }
+  .otp-send-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+  .otp-boxes-field {
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: max-height .3s ease, opacity .3s ease;
+  }
+  .otp-boxes-field.open { max-height: 120px; opacity: 1; margin-bottom: 22px; }
+
+  .otp-boxes { display: flex; gap: 10px; margin-top: 12px; }
+  .otp-boxes input {
+    text-align: center;
+    font-size: 20px;
+    letter-spacing: 2px;
+    padding: 10px 0;
+  }
+
+  .resend {
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    margin-top: 8px;
+  }
+  .resend button {
+    background: none;
+    border: none;
+    color: #C9BFFA;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 0;
+    font-size: 12.5px;
+  }
+  .resend button:disabled { color: var(--ink-soft); cursor: not-allowed; }
+
+  .submit-btn {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 999px;
+    background: linear-gradient(135deg, var(--accent-a), var(--accent-b));
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: filter .15s ease, transform .1s ease;
+  }
+  .submit-btn:hover:not(:disabled) { filter: brightness(1.08); }
+  .submit-btn:active:not(:disabled) { transform: scale(0.99); }
+  .submit-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 24px 0 18px;
+    color: var(--ink-faint);
+    font-size: 12.5px;
+  }
+  .divider::before, .divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .signup-line {
+    text-align: center;
+    font-size: 13.5px;
+    color: var(--ink-soft);
+  }
+  .signup-line a {
+    color: #C9BFFA;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .signup-line a:hover { text-decoration: underline; }
+
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    color: var(--ink);
+    padding: 10px 18px;
+    border-radius: 10px;
+    font-size: 13px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .25s ease;
+    z-index: 10;
+  }
+  .toast.show { opacity: 1; }
+
+  .success {
+    display: none;
+    text-align: center;
+    padding: 10px 0 4px;
+  }
+  .success.show { display: block; }
+  .success .tick {
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    background: var(--accent-soft);
+    color: var(--success);
+    font-size: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 16px;
+  }
+  .success h2 { font-size: 19px; margin: 0 0 6px; }
+  .success p { font-size: 13.5px; color: var(--ink-soft); margin: 0; }
+
+  .form-body.hide { display: none; }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <!-- Back to Home Button Added Here -->
+  <a href="Home.html" class="home-btn">← Back to Home</a>
+
+  <div class="logo-dot"></div>
+  <h1>Welcome back</h1>
+  <p class="sub">Log in to continue to your account.</p>
+
+  <div class="form-body" id="formBody">
+    <div class="tabs">
+      <div class="tab-indicator" id="tabIndicator"></div>
+      <button type="button" class="tab-btn active" id="tabPassword">Password</button>
+      <button type="button" class="tab-btn" id="tabOtp">OTP</button>
+    </div>
+
+    <!-- Password login panel -->
+    <div class="panel active" id="panelPassword">
+      <form id="passwordForm">
+        <div class="field">
+          <label for="loginName">Full name</label>
+          <input type="text" id="loginName" placeholder="Enter your full name">
+          <div class="err-msg" id="loginNameErr">Please enter your name</div>
+        </div>
+
+        <div class="field">
+          <label for="loginEmail">Email or phone number</label>
+          <input type="text" id="loginEmail" placeholder="name@example.com or 98765xxxxx">
+          <div class="err-msg" id="loginEmailErr">Please enter your email or phone number</div>
+        </div>
+
+        <div class="field">
+          <label for="loginPassword">Password</label>
+          <div class="input-wrap">
+            <input type="password" id="loginPassword" placeholder="Enter your password">
+            <button type="button" class="toggle-pw" id="togglePw">SHOW</button>
+          </div>
+          <div class="err-msg" id="loginPasswordErr">Please enter your password</div>
+        </div>
+
+        <div class="row-between">
+          <label class="remember">
+            <input type="checkbox" id="rememberMe">
+            Remember me
+          </label>
+          <button type="button" class="forgot" id="forgotBtn">Forgot password?</button>
+        </div>
+
+        <button type="submit" class="submit-btn">Log in →</button>
+      </form>
+    </div>
+
+    <!-- OTP login panel -->
+    <div class="panel" id="panelOtp">
+      <form id="otpForm">
+        <div class="field">
+          <label for="otpPhone">Phone number</label>
+          <div class="otp-row">
+            <input type="tel" id="otpPhone" placeholder="10-digit mobile number" maxlength="10">
+            <button type="button" class="otp-send-btn" id="sendLoginOtpBtn">Send OTP</button>
+          </div>
+          <div class="err-msg" id="otpPhoneErr">Please enter a valid 10-digit number</div>
+        </div>
+
+        <div class="otp-boxes-field" id="otpBoxesField">
+          <label>Enter OTP</label>
+          <div class="otp-boxes">
+            <input type="text" maxlength="1" class="login-otp-box" inputmode="numeric">
+            <input type="text" maxlength="1" class="login-otp-box" inputmode="numeric">
+            <input type="text" maxlength="1" class="login-otp-box" inputmode="numeric">
+            <input type="text" maxlength="1" class="login-otp-box" inputmode="numeric">
+          </div>
+          <div class="resend">
+            Didn't get it? <button type="button" id="resendLoginOtp" disabled>Resend (<span id="loginTimer">30</span>s)</button>
+          </div>
+        </div>
+
+        <button type="submit" class="submit-btn">Verify & log in →</button>
+      </form>
+    </div>
+
+    <div class="divider">or</div>
+    <p class="signup-line">Don't have an account? <a href="#" id="signupLink">Sign up</a></p>
+  </div>
+
+  <div class="success" id="successBox">
+    <div class="tick">✓</div>
+    <h2>Logged in!</h2>
+    <p>Redirecting to your dashboard...</p>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  const toast = document.getElementById('toast');
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 2200);
+  }
+
+  // ---- Tab switching ----
+  const tabPassword = document.getElementById('tabPassword');
+  const tabOtp = document.getElementById('tabOtp');
+  const panelPassword = document.getElementById('panelPassword');
+  const panelOtp = document.getElementById('panelOtp');
+  const tabIndicator = document.getElementById('tabIndicator');
+
+  tabPassword.addEventListener('click', () => {
+    tabPassword.classList.add('active');
+    tabOtp.classList.remove('active');
+    panelPassword.classList.add('active');
+    panelOtp.classList.remove('active');
+    tabIndicator.classList.remove('right');
+  });
+
+  tabOtp.addEventListener('click', () => {
+    tabOtp.classList.add('active');
+    tabPassword.classList.remove('active');
+    panelOtp.classList.add('active');
+    panelPassword.classList.remove('active');
+    tabIndicator.classList.add('right');
+  });
+
+  // ---- Show/hide password ----
+  const pwInput = document.getElementById('loginPassword');
+  const togglePw = document.getElementById('togglePw');
+  togglePw.addEventListener('click', () => {
+    const isText = pwInput.type === 'text';
+    pwInput.type = isText ? 'password' : 'text';
+    togglePw.textContent = isText ? 'SHOW' : 'HIDE';
+  });
+
+  // ---- Password login validation ----
+  const passwordForm = document.getElementById('passwordForm');
+  const loginName = document.getElementById('loginName');
+  const loginEmail = document.getElementById('loginEmail');
+  const successBox = document.getElementById('successBox');
+  const formBody = document.getElementById('formBody');
+
+  function isValidEmailOrPhone(v) {
+    const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+    const isPhone = /^[6-9]\d{9}$/.test(v);
+    return isEmail || isPhone;
+  }
+
+  passwordForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    let valid = true;
+
+    if (!loginName.value.trim()) {
+      document.getElementById('loginNameErr').classList.add('show');
+      loginName.classList.add('error');
+      valid = false;
+    } else {
+      document.getElementById('loginNameErr').classList.remove('show');
+      loginName.classList.remove('error');
+    }
+
+    if (!isValidEmailOrPhone(loginEmail.value.trim())) {
+      document.getElementById('loginEmailErr').classList.add('show');
+      loginEmail.classList.add('error');
+      valid = false;
+    } else {
+      document.getElementById('loginEmailErr').classList.remove('show');
+      loginEmail.classList.remove('error');
+    }
+
+    if (!pwInput.value) {
+      document.getElementById('loginPasswordErr').classList.add('show');
+      pwInput.classList.add('error');
+      valid = false;
+    } else {
+      document.getElementById('loginPasswordErr').classList.remove('show');
+      pwInput.classList.remove('error');
+    }
+
+    if (!valid) return;
+
+    formBody.classList.add('hide');
+    successBox.classList.add('show');
+  });
+
+  document.getElementById('forgotBtn').addEventListener('click', () => {
+    showToast('Password reset flow goes here');
+  });
+
+  document.getElementById('signupLink').addEventListener('click', (e) => {
+    e.preventDefault();
+    showToast('Link this to your registration page');
+  });
+
+  // ---- OTP login ----
+  const otpPhone = document.getElementById('otpPhone');
+  const sendLoginOtpBtn = document.getElementById('sendLoginOtpBtn');
+  const otpBoxesField = document.getElementById('otpBoxesField');
+  const loginOtpBoxes = document.querySelectorAll('.login-otp-box');
+  const resendLoginOtp = document.getElementById('resendLoginOtp');
+  const loginTimerSpan = document.getElementById('loginTimer');
+  const otpForm = document.getElementById('otpForm');
+  let loginTimerInterval = null;
+  let demoLoginOtp = null;
+
+  otpPhone.addEventListener('input', () => {
+    otpPhone.value = otpPhone.value.replace(/\D/g, '').slice(0, 10);
+    document.getElementById('otpPhoneErr').classList.remove('show');
+    otpPhone.classList.remove('error');
+  });
+
+  sendLoginOtpBtn.addEventListener('click', () => {
+    if (!/^[6-9]\d{9}$/.test(otpPhone.value)) {
+      document.getElementById('otpPhoneErr').classList.add('show');
+      otpPhone.classList.add('error');
+      return;
+    }
+    document.getElementById('otpPhoneErr').classList.remove('show');
+    otpPhone.classList.remove('error');
+
+    demoLoginOtp = Math.floor(1000 + Math.random() * 9000).toString();
+    console.log('Demo login OTP:', demoLoginOtp);
+    showToast('OTP sent!');
+
+    otpBoxesField.classList.add('open');
+    sendLoginOtpBtn.disabled = true;
+    sendLoginOtpBtn.textContent = 'Sent';
+    loginOtpBoxes.forEach(b => b.value = '');
+    startLoginTimer();
+    setTimeout(() => loginOtpBoxes[0].focus(), 350);
+  });
+
+  function startLoginTimer() {
+    let t = 30;
+    resendLoginOtp.disabled = true;
+    loginTimerSpan.textContent = t;
+    clearInterval(loginTimerInterval);
+    loginTimerInterval = setInterval(() => {
+      t -= 1;
+      loginTimerSpan.textContent = t;
+      if (t <= 0) {
+        clearInterval(loginTimerInterval);
+        resendLoginOtp.disabled = false;
+        resendLoginOtp.textContent = 'Resend';
+        sendLoginOtpBtn.disabled = false;
+        sendLoginOtpBtn.textContent = 'Send OTP';
+      }
+    }, 1000);
+  }
+
+  resendLoginOtp.addEventListener('click', () => sendLoginOtpBtn.click());
+
+  loginOtpBoxes.forEach((box, idx) => {
+    box.addEventListener('input', () => {
+      box.value = box.value.replace(/\D/g, '');
+      if (box.value && idx < loginOtpBoxes.length - 1) loginOtpBoxes[idx + 1].focus();
+    });
+    box.addEventListener('keydown', (e) => {
+      if (e.key === 'Backspace' && !box.value && idx > 0) loginOtpBoxes[idx - 1].focus();
+    });
+  });
+
+  otpForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const entered = Array.from(loginOtpBoxes).map(b => b.value).join('');
+
+    if (entered.length !== 4) {
+      showToast('Please enter the 4-digit OTP');
+      return;
+    }
+
+    if (entered !== demoLoginOtp) {
+      showToast('Incorrect OTP');
+      loginOtpBoxes.forEach(b => b.classList.add('error'));
+      return;
+    }
+
+    formBody.classList.add('hide');
+    successBox.classList.add('show');
+  });
+</script>
+
+</body>
+</html>

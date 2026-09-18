@@ -120,14 +120,6 @@ body {
   align-items: center;
 }
 
-.inner-dot {
-  width: 5px;
-  height: 5px;
-  background-color: #38bdf8;
-  border-radius: 50%;
-}
-
-
 .filter-tags {
   display: flex;
   gap: 8px;

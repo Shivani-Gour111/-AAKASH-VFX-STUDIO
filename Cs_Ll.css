@@ -55,7 +55,7 @@ body {
 /* Description Text */
 .vfx-desc {
   font-family: 'Plus Jakarta Sans', sans-serif;
-  color: #94a3b8;
+  color: #959CB0;
   font-size: 17px;
   line-height: 1.6;
   max-width: 620px;
@@ -968,4 +968,356 @@ color: #00D8F6;
   .payment-grid {
     flex-direction: column;
   }
+}
+/* my personal css   */
+
+/* * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #0b0c10;
+    color: #c5c6c7;
+    display: flex;
+    justify-content: center;
+    padding: 40px 20px; */
+
+
+.dashboard-container {
+    display: flex;
+    max-width: 1200px;
+    width: 100%;
+    gap: 30px;
+    /* 👉 Yahan padding jod dein */
+    padding-left: 20px;
+    padding-right: 20px;
+}
+
+/* Sidebar Styling */
+.sidebar {
+    width: 260px;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.profile-card {
+    background-color: #121318;
+    border: 1px solid #1f222e;
+    border-radius: 16px;
+    padding: 30px 20px;
+    text-align: center;
+}
+
+.avatar-container {
+    position: relative;
+    width: 90px;
+    height: 90px;
+    margin: 0 auto 15px auto;
+}
+
+.avatar {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36px;
+    font-weight: bold;
+    color: #ffffff;
+}
+
+.edit-badge {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    background-color: #0b0c10;
+    border: 2px solid #121318;
+    border-radius: 50%;
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    color: #fff;
+}
+
+.profile-card h3 {
+    color: #ffffff;
+    font-size: 20px;
+    margin-bottom: 5px;
+}
+
+.profile-card p {
+    font-size: 13px;
+    color: #8c8f9c;
+    margin-bottom: 15px;
+}
+
+.verified-badge {
+    background-color: rgba(46, 204, 113, 0.15);
+    color: #2ecc71;
+    font-size: 11px;
+    padding: 5px 12px;
+    border-radius: 20px;
+    display: inline-block;
+    font-weight: 600;
+    margin-bottom: 25px;
+}
+
+.stats-row {
+    display: flex;
+    justify-content: space-around;
+    border-top: 1px solid #1f222e;
+    padding-top: 20px;
+}
+
+.stat-box h4 {
+    color: #ffffff;
+    font-size: 18px;
+    margin-bottom: 3px;
+}
+
+.stat-box span {
+    font-size: 10px;
+    color: #8c8f9c;
+    letter-spacing: 0.5px;
+}
+
+.nav-menu {
+    background-color: #121318;
+    border: 1px solid #1f222e;
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.nav-item {
+    padding: 15px 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+    color: #8c8f9c;
+    cursor: pointer;
+    border-left: 3px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.nav-item.active {
+    background-color: rgba(114, 9, 183, 0.15);
+    color: #ffffff;
+    border-left-color: #7209b7;
+}
+
+.nav-item:hover {
+    background-color: rgba(255, 255, 255, 0.02);
+    color: #ffffff;
+}
+
+/* Main Content Styling */
+.main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.header-title h1 {
+    color: #ffffff;
+    font-size: 24px;
+    margin-bottom: 5px;
+}
+
+.header-title p {
+    color: #8c8f9c;
+    font-size: 14px;
+}
+
+.section-card {
+    background-color: #121318;
+    border: 1px solid #1f222e;
+    border-radius: 16px;
+    padding: 25px;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.section-header h2 {
+    color: #ffffff;
+    font-size: 16px;
+}
+
+.edit-link {
+    color: #a78bfa;
+    font-size: 13px;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+/* Form Grid */
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.input-group label {
+    font-size: 11px;
+    color: #8c8f9c;
+    letter-spacing: 0.5px;
+    font-weight: 600;
+}
+
+.input-group input {
+    background-color: #0b0c10;
+    border: 1px solid #1f222e;
+    border-radius: 8px;
+    padding: 12px 15px;
+    color: #ffffff;
+    font-size: 14px;
+    outline: none;
+}
+
+.input-group input:focus {
+    border-color: #7209b7;
+}
+
+.otp-verified {
+    font-size: 11px;
+    color: #2ecc71;
+    margin-top: 5px;
+    font-weight: 500;
+}
+
+/* Enrollments List */
+.enrollment-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #0b0c10;
+    border: 1px solid #1f222e;
+    border-radius: 10px;
+    padding: 15px 20px;
+    margin-bottom: 12px;
+}
+
+.enrollment-item:last-child {
+    margin-bottom: 0;
+}
+
+.enrollment-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+.dot.active { background-color: #2ecc71; }
+.dot.completed { background-color: #a78bfa; }
+
+.enrollment-details h4 {
+    color: #ffffff;
+    font-size: 14px;
+    margin-bottom: 4px;
+}
+
+.enrollment-details p {
+    color: #8c8f9c;
+    font-size: 12px;
+}
+
+.badge-status {
+    font-size: 10px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 6px;
+    letter-spacing: 0.5px;
+}
+
+.badge-status.active {
+    background-color: rgba(46, 204, 113, 0.15);
+    color: #2ecc71;
+}
+
+.badge-status.completed {
+    background-color: rgba(140, 143, 156, 0.15);
+    color: #8c8f9c;
+}
+
+/* Account Security List */
+.security-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 0;
+    border-bottom: 1px solid #1f222e;
+}
+
+.security-row:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.security-row:first-child {
+    padding-top: 0;
+}
+
+.security-info h4 {
+    color: #ffffff;
+    font-size: 14px;
+    margin-bottom: 4px;
+}
+
+.security-info p {
+    color: #8c8f9c;
+    font-size: 12px;
+}
+
+.btn {
+    background-color: transparent;
+    border: 1px solid #3f4252;
+    color: #ffffff;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn:hover {
+    border-color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+.btn-danger {
+    border-color: #ef4444;
+    color: #ef4444;
+}
+
+.btn-danger:hover {
+    background-color: rgba(239, 68, 68, 0.1);
+    border-color: #ef4444;
 }
