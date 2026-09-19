@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login - Aakash VFX Studio</title>
+<style>
+  :root{
+    --bg-1:#0d0b21;
+    --bg-2:#1a1440;
+    --card:#241d4d;
+    --card-border:rgba(255,255,255,0.08);
+    --text:#f2f0fb;
+    --muted:#a8a3c9;
+    --accent-1:#7c6cf0;
+    --accent-2:#5b4fe0;
+    --input-bg:#ffffff;
+    --input-text:#1c1c28;
+    --pill-bg:rgba(255,255,255,0.06);
+  }
+
+  *{box-sizing:border-box;}
+  html,body{height:100%;}
+  body{
+    margin:0;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:32px 16px;
+    font-family:"Segoe UI", "Noto Sans Devanagari", ui-sans-serif, system-ui, sans-serif;
+    background:
+      radial-gradient(circle at 15% 20%, rgba(124,108,240,0.25), transparent 45%),
+      radial-gradient(circle at 85% 80%, rgba(91,79,224,0.2), transparent 50%),
+      linear-gradient(160deg, var(--bg-1), var(--bg-2));
+    color:var(--text);
+  }
+
+  .card{
+    width:100%;
+    max-width:420px;
+    background:var(--card);
+    border:1px solid var(--card-border);
+    border-radius:18px;
+    padding:32px 30px;
+    box-shadow:0 20px 60px rgba(0,0,0,0.35);
+  }
+
+  .back{
+    color:var(--muted);
+    text-decoration:none;
+    font-size:14px;
+    display:inline-block;
+    margin-bottom:18px;
+  }
+  .back:hover{ color:var(--text); }
+
+  .dot{
+    width:10px;
+    height:10px;
+    border-radius:50%;
+    background:var(--accent-1);
+    margin-bottom:14px;
+  }
+
+  h1{
+    font-size:26px;
+    margin:0 0 6px;
+    letter-spacing:-0.01em;
+  }
+
+  .sub{
+    color:var(--muted);
+    font-size:14px;
+    margin:0 0 22px;
+  }
+
+  .field{
+    margin-bottom:16px;
+  }
+  .field label{
+    display:block;
+    font-size:13px;
+    color:var(--muted);
+    margin-bottom:6px;
+  }
+  .field input{
+    width:100%;
+    padding:13px 14px;
+    border-radius:9px;
+    border:1.5px solid transparent;
+    background:var(--input-bg);
+    color:var(--input-text);
+    font-size:15px;
+    outline:none;
+  }
+  .field input:focus{
+    border-color:var(--accent-1);
+  }
+
+  .pass-row{
+    position:relative;
+  }
+  .pass-row input{ padding-right:60px; }
+  .show-btn{
+    position:absolute;
+    right:12px;
+    top:50%;
+    transform:translateY(-50%);
+    background:none;
+    border:none;
+    color:var(--accent-2);
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:0.03em;
+    cursor:pointer;
+  }
+
+  .row-between{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin:6px 0 22px;
+    font-size:13.5px;
+  }
+  .remember{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    color:var(--muted);
+  }
+  .remember input{ accent-color:var(--accent-1); width:15px; height:15px; }
+  .forgot{
+    color:#b8b0f5;
+    text-decoration:none;
+  }
+  .forgot:hover{ text-decoration:underline; }
+
+  .submit{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:10px;
+    background:linear-gradient(135deg, var(--accent-1), var(--accent-2));
+    color:#fff;
+    font-size:15.5px;
+    font-weight:600;
+    cursor:pointer;
+    transition:opacity .15s ease, transform .05s ease;
+  }
+  .submit:hover{ opacity:.92; }
+  .submit:active{ transform:scale(0.99); }
+
+  .divider{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    color:var(--muted);
+    font-size:13px;
+    margin:22px 0 18px;
+  }
+  .divider::before, .divider::after{
+    content:"";
+    flex:1;
+    height:1px;
+    background:rgba(255,255,255,0.1);
+  }
+
+  .foot{
+    text-align:center;
+    font-size:14px;
+    color:var(--muted);
+  }
+  .foot a{
+    color:#b8b0f5;
+    text-decoration:none;
+    font-weight:600;
+  }
+  .foot a:hover{ text-decoration:underline; }
+
+  .status{
+    text-align:center;
+    font-size:13px;
+    margin-top:14px;
+    min-height:16px;
+    font-weight: 500;
+  }
+</style>
+</head>
+<body>
+<div class="card">
+  <a class="back" href="#">&larr; Back to Home</a>
+  <div class="dot"></div>
+  <h1>Welcome back</h1>
+  <p class="sub">Log in to continue to your account.</p>
+
+  <form id="loginForm" novalidate>
+    <div class="field">
+      <label for="fullname">Full name</label>
+      <input type="text" id="fullname" placeholder="Your name" required minlength="2">
+    </div>
+
+    <div class="field" id="identifierField">
+      <label for="identifier">Email or phone number</label>
+      <input type="text" id="identifier" placeholder="you@example.com" required>
+    </div>
+
+    <div class="field" id="passwordField">
+      <label for="password">Password</label>
+      <div class="pass-row">
+        <input type="password" id="password" placeholder="Enter your password" minlength="6">
+        <button type="button" class="show-btn" id="toggleShow">SHOW</button>
+      </div>
+    </div>
+
+    <div class="row-between">
+      <label class="remember">
+        <input type="checkbox" id="remember">
+        Remember me
+      </label>
+      <a class="forgot" href="#">Forgot password?</a>
+    </div>
+
+    <button type="submit" class="submit">Login &rarr;</button>
+    <div class="status" id="statusMsg"></div>
+  </form>
+
+  <div class="divider">or</div>
+  <p class="foot">Don't have an account? <a href="#">Sign up</a></p>
+</div>
+
+<script>
+  // Password Show / Hide toggle
+  const toggleBtn = document.getElementById('toggleShow');
+  const passInput = document.getElementById('password');
+  toggleBtn.addEventListener('click', () => {
+    const isPass = passInput.type === 'password';
+    passInput.type = isPass ? 'text' : 'password';
+    toggleBtn.textContent = isPass ? 'HIDE' : 'SHOW';
+  });
+
+  // Backend Integration with Node.js Server & Home Page Redirection
+  const form = document.getElementById('loginForm');
+  const statusMsg = document.getElementById('statusMsg');
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const fullname = document.getElementById('fullname').value.trim();
+    const identifier = document.getElementById('identifier').value.trim();
+    const password = passInput.value.trim();
+
+    if(!fullname || !identifier || !password){
+      statusMsg.style.color = '#ff8a80';
+      statusMsg.textContent = 'Kripya sabhi fields bharein.';
+      return;
+    }
+
+    try {
+      statusMsg.style.color = '#a8a3c9';
+      statusMsg.textContent = 'Connecting...';
+
+      const response = await fetch('http://localhost:5500/api/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ fullname, identifier, password })
+      });
+
+      const data = await response.json();
+      statusMsg.style.color = data.success ? '#9ee6c4' : '#ff8a80';
+      statusMsg.textContent = data.message;
+
+      if(data.success) {
+        setTimeout(() => {
+          // Successful login/signup ke baad home.html par bhej dega
+          window.location.href = 'home.html';
+        }, 800);
+      }
+    } catch (err) {
+      statusMsg.style.color = '#ff8a80';
+      statusMsg.textContent = 'Server se connect nahi ho pa raha hai!';
+    }
+  });
+</script>
+</body>
+</html>
