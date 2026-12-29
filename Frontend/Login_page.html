@@ -17,6 +17,7 @@
     --input-bg:#ffffff;
     --input-text:#1c1c28;
     --pill-bg:rgba(255,255,255,0.06);
+    --error-color:#ff8a80;
   }
 
   *{box-sizing:border-box;}
@@ -30,15 +31,14 @@
     padding:32px 16px;
     font-family:"Segoe UI", "Noto Sans Devanagari", ui-sans-serif, system-ui, sans-serif;
     background:
-      radial-gradient(circle at 15% 20%, rgba(124,108,240,0.25), transparent 45%),
+      radial-gradient(circle at 15% 20%, rgba(118,90,210,0.25), transparent 45%),
       radial-gradient(circle at 85% 80%, rgba(91,79,224,0.2), transparent 50%),
       linear-gradient(160deg, var(--bg-1), var(--bg-2));
     color:var(--text);
   }
-
   .card{
     width:100%;
-    max-width:420px;
+    max-width:440px;
     background:var(--card);
     border:1px solid var(--card-border);
     border-radius:18px;
@@ -93,9 +93,33 @@
     color:var(--input-text);
     font-size:15px;
     outline:none;
+    transition: border-color 0.2s;
   }
   .field input:focus{
     border-color:var(--accent-1);
+  }
+
+  .field.error input {
+    border-color: var(--error-color);
+  }
+  .error-text {
+    color: var(--error-color);
+    font-size: 11.5px;
+    margin-top: 5px;
+    display: none;
+    line-height: 1.4;
+  }
+  .field.error .error-text {
+    display: block;
+  }
+
+  .two-col{
+    display:flex;
+    gap:12px;
+  }
+  .two-col .field{
+    flex:1;
+    min-width:0;
   }
 
   .pass-row{
@@ -185,51 +209,81 @@
     min-height:16px;
     font-weight: 500;
   }
+
+  .top-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:18px;
+  }
+  .top-row .back{ margin-bottom:0; }
 </style>
 </head>
 <body>
 <div class="card">
-  <a class="back" href="#">&larr; Back to Home</a>
+  <div class="top-row">
+    <a class="back" href="#">&larr; Back to Home</a>
+  </div>
   <div class="dot"></div>
   <h1>Welcome back</h1>
   <p class="sub">Log in to continue to your account.</p>
 
-  <form id="loginForm" novalidate>
-    <div class="field">
+  <form id="loginForm" novalidate autocomplete="off">
+    <!-- Full Name -->
+    <div class="field" id="fullnameField">
       <label for="fullname">Full name</label>
-      <input type="text" id="fullname" placeholder="Your name" required minlength="2">
+      <input type="text" id="fullname" placeholder="Full name" autocomplete="off">
+      <div class="error-text" id="fullnameError">Please enter a valid first and last name with capital initials (e.g., Aakash Verma).</div>
     </div>
 
+    <!-- Email or Phone (used to log in) -->
     <div class="field" id="identifierField">
-      <label for="identifier">Email or phone number</label>
-      <input type="text" id="identifier" placeholder="you@example.com" required>
+      <label for="identifier">Email </label>
+      <input type="text" id="identifier" placeholder="enter your email" autocomplete="off">
+      <div class="error-text" id="identifierError">Please enter a valid email (with @ and .com) or a 10-digit phone number.</div>
     </div>
 
-    <div class="field" id="passwordField">
-      <label for="password">Password</label>
-      <div class="pass-row">
-        <input type="password" id="password" placeholder="Enter your password" minlength="6">
-        <button type="button" class="show-btn" id="toggleShow">SHOW</button>
+    <!-- City + Phone Number (new fields) -->
+    <div class="two-col">
+      <div class="field" id="cityField">
+        <label for="city">City</label>
+        <input type="text" id="city" placeholder="Enter your city" autocomplete="off">
+        <div class="error-text" id="cityError">Please enter a valid city name.</div>
+      </div>
+      <div class="field" id="phoneField">
+        <label for="phone">Phone number</label>
+        <input type="tel" id="phone" placeholder="10-digit number" autocomplete="off">
+        <div class="error-text" id="phoneError">Please enter a valid 10-digit phone number.</div>
       </div>
     </div>
 
-    <div class="row-between">
-      <label class="remember">
-        <input type="checkbox" id="remember">
-        Remember me
-      </label>
-      <a class="forgot" href="#">Forgot password?</a>
+    <!-- Password -->
+    <div class="field" id="passwordField">
+      <label for="password">Password</label>
+      <div class="pass-row">
+        <input type="password" id="password" placeholder="Enter your password" autocomplete="new-password">
+        <button type="button" class="show-btn" id="toggleShow">SHOW</button>
+      </div>
+      <div class="error-text" id="passwordError">Password 6 characters ka ho (3 letters + 3 numbers/symbols, jaise Abc123) ya 8 ya usse zyada characters ka (letters aur numbers mix).</div>
     </div>
 
     <button type="submit" class="submit">Login &rarr;</button>
     <div class="status" id="statusMsg"></div>
   </form>
-
-  <div class="divider">or</div>
-  <p class="foot">Don't have an account? <a href="#">Sign up</a></p>
 </div>
-
 <script>
+  function getDeviceId() {
+    let id = localStorage.getItem('deviceId');
+    if (!id || !/^[A-Za-z0-9-]{16,64}$/.test(id)) {
+      id = (window.crypto && crypto.randomUUID)
+        ? crypto.randomUUID()
+        : Date.now().toString(36) + Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2);
+      id = id.replace(/[^A-Za-z0-9-]/g, '').slice(0, 64);
+      localStorage.setItem('deviceId', id);
+    }
+    return id;
+  }
+
   // Password Show / Hide toggle
   const toggleBtn = document.getElementById('toggleShow');
   const passInput = document.getElementById('password');
@@ -239,22 +293,84 @@
     toggleBtn.textContent = isPass ? 'HIDE' : 'SHOW';
   });
 
-  // Backend Integration with Node.js Server & Home Page Redirection
+  // Validation helpers
+  function isValidFullName(name) {
+    const re = /^[A-Z][a-z]+(\s[A-Z][a-z]+)+$/;
+    return re.test(name.trim());
+  }
+  function isValidEmail(email) {
+    const re = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+    return re.test(email);
+  }
+  function isValidPhone(phone) {
+    const re = /^\d{10}$/;
+    return re.test(phone);
+  }
+  function isValidCity(city) {
+    const re = /^[A-Za-z][A-Za-z\s]{1,}$/;
+    return re.test(city.trim());
+  }
+  function isValidPassword(password) {
+    const letters = (password.match(/[A-Za-z]/g) || []).length;
+    const digits = (password.match(/[0-9]/g) || []).length;
+    if (password.length === 6 && letters === 3 && (password.length - letters) === 3) return true;
+    return password.length >= 8 && letters >= 1 && digits >= 1;
+  }
+
+  // Elements
   const form = document.getElementById('loginForm');
   const statusMsg = document.getElementById('statusMsg');
 
+  const fullnameInput = document.getElementById('fullname');
+  const identifierInput = document.getElementById('identifier');
+  const cityInput = document.getElementById('city');
+  const phoneInput = document.getElementById('phone');
+
+  const fullnameField = document.getElementById('fullnameField');
+  const identifierField = document.getElementById('identifierField');
+  const cityField = document.getElementById('cityField');
+  const phoneField = document.getElementById('phoneField');
+  const passwordField = document.getElementById('passwordField');
+
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      fullnameInput.value = '';
+      identifierInput.value = '';
+      cityInput.value = '';
+      phoneInput.value = '';
+      passInput.value = '';
+    }, 50);
+  });
+
+  function clearErrors() {
+    [fullnameField, identifierField, cityField, phoneField, passwordField]
+      .forEach(f => f.classList.remove('error'));
+    statusMsg.textContent = '';
+  }
+
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const fullname = document.getElementById('fullname').value.trim();
-    const identifier = document.getElementById('identifier').value.trim();
+    clearErrors();
+
+    const fullname = fullnameInput.value.trim();
+    const identifier = identifierInput.value.trim();
+    const city = cityInput.value.trim();
+    const phone = phoneInput.value.trim();
     const password = passInput.value.trim();
 
-    if(!fullname || !identifier || !password){
+    let hasError = false;
+
+    if (!isValidFullName(fullname)) { fullnameField.classList.add('error'); hasError = true; }
+    if (!isValidEmail(identifier) && !isValidPhone(identifier)) { identifierField.classList.add('error'); hasError = true; }
+    if (!isValidCity(city)) { cityField.classList.add('error'); hasError = true; }
+    if (!isValidPhone(phone)) { phoneField.classList.add('error'); hasError = true; }
+    if (!isValidPassword(password)) { passwordField.classList.add('error'); hasError = true; }
+
+    if (hasError) {
       statusMsg.style.color = '#ff8a80';
-      statusMsg.textContent = 'Kripya sabhi fields bharein.';
+      statusMsg.textContent = 'Please fix the errors in the form.';
       return;
     }
-
     try {
       statusMsg.style.color = '#a8a3c9';
       statusMsg.textContent = 'Connecting...';
@@ -262,22 +378,59 @@
       const response = await fetch('http://localhost:5500/api/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ fullname, identifier, password })
+        body: JSON.stringify({ fullname, identifier, city, phone, password, deviceId: getDeviceId() })
       });
 
       const data = await response.json();
       statusMsg.style.color = data.success ? '#9ee6c4' : '#ff8a80';
       statusMsg.textContent = data.message;
+      if (data.success) {
+        if (data.role === 'admin') {
+          localStorage.removeItem('previewToken');
+          localStorage.removeItem('studentToken');   
+          localStorage.setItem('adminToken', data.token);
+          setTimeout(() => {
+            window.location.href = 'Addmin/admin.html';
+          }, 800);
+          return;
+        }
+        if (data.role === 'preview') {
+          localStorage.removeItem('adminToken');
+          localStorage.removeItem('studentToken');
+          localStorage.setItem('previewToken', data.token);
+          // Password ab browser me save nahi hota (security)
+          localStorage.setItem('loggedInUser', JSON.stringify({
+            fullname: data.fullname || fullname,
+            identifier: identifier,
+            city: city,
+            phone: phone
+          }));
+          setTimeout(() => {
+            window.location.href = 'home.html';
+          }, 800);
+          return;
+        }
+        localStorage.removeItem('adminToken');
+        localStorage.removeItem('previewToken');
+        if (data.token) {
+          localStorage.setItem('studentToken', data.token);
+        } else {
+          localStorage.removeItem('studentToken');
+        }
+        localStorage.setItem('loggedInUser', JSON.stringify({
+          fullname: data.fullname || fullname,
+          identifier: identifier,
+          city: city,
+          phone: phone
+        }));
 
-      if(data.success) {
         setTimeout(() => {
-          // Successful login/signup ke baad home.html par bhej dega
           window.location.href = 'home.html';
         }, 800);
       }
     } catch (err) {
       statusMsg.style.color = '#ff8a80';
-      statusMsg.textContent = 'Server se connect nahi ho pa raha hai!';
+      statusMsg.textContent = 'Unable to connect to the server!';
     }
   });
 </script>

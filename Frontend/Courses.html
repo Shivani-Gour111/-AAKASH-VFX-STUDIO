@@ -2,258 +2,324 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>STUDENT CRUSH - Courses</title>
-
-    <link rel="stylesheet" href="student.css" />
-    <link rel="stylesheet" href="home.css" />
-     <link rel="stylesheet" href="Cs_Ll.css" />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap"
-        rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>STUDENT CRUSH - Courses</title>
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('loggedInUser') || localStorage.getItem('identifier') ||
+          localStorage.getItem('adminToken') || localStorage.getItem('previewToken')) {
+          document.documentElement.classList.add('auth-pending');
+        }
+      } catch (e) { }
+    })();
+  </script>
+  <style>
+    html.auth-pending #loginBtn {
+      visibility: hidden;
+    }
+  </style>
+  <link rel="stylesheet" href="student.css" />
+  <link rel="stylesheet" href="home.css" />
+  <link rel="stylesheet" href="Cs_Ll.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap"
+    rel="stylesheet">
 </head>
+
 <body>
-    <!-- Custom Cursor Elements (JS sync ke liye zaroori hain) -->
-    <div class="cursor-dot"></div>
-    <div class="cursor-outline">
-        <span class="cursor-text"></span>
-    </div>
-    <!-- */navbar */ -->
-<header class="navbar">
-  <div class="logo">
-    <span class="dot">•</span> AAKASH VFX STUDIO
+  <div class="cursor-dot"></div>
+  <div class="cursor-outline">
+    <span class="cursor-text"></span>
   </div>
-  <nav class="nav-links">
-    <a href="Home.html#whats-here" class="hover-underline" data-cursor-text="VIEW">Home</a>
-    <a href="student_work.html" class="hover-underline" data-cursor-text="VIEW">Student Work</a>
-    <a href="Live_Class.html" class="hover-underline" data-cursor-text="VIEW">Live Class</a>
-    <a href="Courses.html" class="hover-underline" data-cursor-text="VIEW">Courses</a>
-  </nav>
-  <a href="Home.html#enroll" class="btn-enroll" data-cursor-text="CONNECT">Login</a>
-</header>
-    <main class="hero-section">
-        <!-- VFX Badge -->
-        <div class="vfx-badge">
-            <span class="dot"></span>
-            SELF-PACED LEARNING
+  <header class="navbar">
+    <div class="logo">
+      <span class="dot">•</span> ANIMATICS INSTITUTE
+    </div>
+    <nav class="nav-links">
+      <a href="Home.html#whats-here" class="hover-underline" data-cursor-text="VIEW">Home</a>
+      <a href="student_work.html" class="hover-underline" data-cursor-text="VIEW">Student Work</a>
+    </nav>
+    <a href="Login_page.html" id="loginBtn" class="btn-enroll" data-cursor-text="CONNECT">Login</a>
+  </header>
+  <main class="hero-section">
+    <div class="vfx-badge">
+      <span class="dot"></span>
+      SELF-PACED LEARNING
+    </div>
+    <h1 class="vfx-title">
+      Learn 3D VFX & AI at your own pace from real production work.
+    </h1>
+    <div class="hero-body">
+      <p class="vfx-desc">
+        Learn industry-relevant skills in Unreal Engine, 3ds Max, Blender, Maya,
+        and AI-powered content creation through practical projects, expert guidance,
+        and real-world production workflows
+    </div>
+    <div class="catalog-header">
+      <span class="sub-heading">EXPLORE OUR COURSES </span>
+      <h1 class="catalog-title">Choose Your Path. Create Your Future.</h1>
+    </div>
+    <div class="course-grid" id="courseGrid"></div>
+    <div class="pricing-container">
+      <p class="tagline">PRICING & ENROLLMENT </p>
+      <h1 class="heading">Invest in Your Skills. Build Your Future. </h1>
+      <p class="description">
+        Transparent course pricing with flexible learning options. Choose an individual course or
+        explore bundled programs designed to help you grow your creative skills.
+    </div>
+  </main>
+  <div class="pricing-section">
+    <div class="pricing-cards-container">
+      <div class="plan-card bundle-card">
+        <div class="badge">BEST VALUE</div>
+        <h3 class="plan-title">Complete Creative Bundle</h3>
+        <div class="price-box">
+          <span class="price">₹19,999</span>
+          <span class="price-period">/ one-time Payment</span>
         </div>
-        <!-- VFX Title -->
-        <h1 class="vfx-title">
-            Learn VFX, 3D & AI — at your own pace, from real production work.
-        </h1>
-        <!-- VFX Description -->
-        <div class="hero-body">
-            <p class="vfx-desc">
-                Structured video courses in Unreal Engine, 3ds Max, Blender, Maya, and AI content tools — taught by a
-                working VFX professional and university faculty, not a generic tutorial channel.
-            </p>
-            <div class="circle-icon">
-                <span class="inner-dot"></span>
-            </div>
+        <ul class="features-list">
+          <li><span class="check">✓</span>Access to all 6 courses</li>
+          <li><span class="check">✓</span> Lifetime access to purchased courses</li>
+          <li><span class="check">✓</span> Future course updates included</li>
+          <li><span class="check">✓</span> Expert guidance and doubt-solving support</li>
+          <li><span class="check">✓</span> Certificatew upon successful course completion</li>
+        </ul>
+        <button class="btn-primary">Get Complete Access →</button>
+      </div>
+    </div>
+  </div>
+  <section class="faq-section-wrapper">
+    <div class="faq-inner-container">
+      <div class="faq-subtitle-text">Questions</div>
+      <div class="faq-list-group">
+        <div class="faq-single-item">
+          <h3 class="faq-item-question">Do I need prior experience?</h3>
+          <p class="faq-item-answer">
+            No prior experience is required for beginner-level courses. Each course clearly mentions its skill level,
+            helping you choose the right starting point.
+        </div>6
+        <div class="faq-single-item">
+          <h3 class="faq-item-question">How long will I have access to the courses?</h3>
+          <p class="faq-item-answer">
+            You get lifetime access to your purchased courses and can revisit the lessons at your own pace.
+          </p>
         </div>
-        <div class="catalog-header">
-            <span class="sub-heading">COURSE CATALOG</span>
-            <h1 class="catalog-title">Pick a track and start learning today.</h1>
+        <div class="faq-single-item">
+          <h3 class="faq-item-question">What if I need help while learning?</h3>
+          <p class="faq-item-answer">
+            You can get help with course-related questions through the student support options available with your
+            course.
+          </p>
         </div>
-<div class="course-grid">
-  <div class="course-card">
-    <div class="course-level">Beginner to Advanced</div>
-    <h3>Unreal Engine Mastery</h3>
-    <p class="desc">From basic navigation to real-time cinematics, materials, and lighting — build production-ready Unreal Engine scenes.</p>
-    <!-- <div class="course-meta"><span>⏱ 8 Weeks</span><span>🎬 40+ Lessons</span></div> -->
-    <div class="course-footer">
-      <div class="course-price">₹4,999</div>
-      <a href="#" class="enroll-link">Enroll →</a>
-    </div>
-  </div>
-
-  <div class="course-card ">
-    <div class="course-level">Beginner Friendly</div>
-    <h3>3ds Max Fundamentals</h3>
-    <p class="desc">Modeling, texturing, and rendering fundamentals for product visualization and architectural work.</p>
-    <!-- <div class="course-meta"><span>⏱ 6 Weeks</span><span>🎬 32 Lessons</span></div> -->
-    <div class="course-footer">
-      <div class="course-price">₹3,999</div>
-      <a href="#" class="enroll-link">Enroll →</a>
-    </div>
-  </div>
-
-  <div class="course-card">
-    <div class="course-level">Intermediate</div>
-    <h3>Blender for VFX Artists</h3>
-    <p class="desc">Sculpting, shading, and compositing workflows for VFX-focused Blender production.</p>
-    <!-- <div class="course-meta"><span>⏱ 6 Weeks</span><span>🎬 30 Lessons</span></div> -->
-    <div class="course-footer">
-      <div class="course-price">₹3,499</div>
-      <a href="#" class="enroll-link">Enroll →</a>
-    </div>
-  </div>
-
-  <div class="course-card ">
-    <div class="course-level">Intermediate to Advanced</div>
-    <h3>Maya Animation Pipeline</h3>
-    <p class="desc">Rigging, character animation, and pipeline fundamentals for studio-style animation work.</p>
-    <!-- <div class="course-meta"><span>⏱ 10 Weeks</span><span>🎬 45 Lessons</span></div> -->
-    <div class="course-footer">
-      <div class="course-price">₹5,499</div>
-      <a href="#" class="enroll-link">Enroll →</a>
-    </div>
-  </div>
-
-  <div class="course-card">
-    <div class="course-level">Advanced</div>
-    <h3>VFX Compositing Essentials</h3>
-    <p class="desc">Layer-based compositing, tracking, and integration techniques used in real production pipelines.</p>
-    <!-- <div class="course-meta"><span>⏱ 6 Weeks</span><span>🎬 28 Lessons</span></div> -->
-    <div class="course-footer">
-      <div class="course-price">₹3,999</div>
-      <a href="#" class="enroll-link">Enroll →</a>
-    </div>
-  </div>
-
-  <div class="course-card ">
-    <div class="course-level">All Levels</div>
-    <h3>AI for Content Creators</h3>
-    <p class="desc">Generative AI tools for video, image, and content production — practical workflows, not just theory.</p>
-    <!-- <div class="course-meta"><span>⏱ 4 Weeks</span><span>🎬 20 Lessons</span></div> -->
-    <div class="course-footer">
-      <div class="course-price">₹2,999</div>
-      <a href="#" class="enroll-link">Enroll →</a>
-    </div>
-  </div>
-
-</div>
-<div class="pricing-container">
-            <p class="tagline">PAYMENT DETAILS</p>
-            <h1 class="heading">Simple pricing, no hidden costs.</h1>
-            <p class="description">
-                Every course is a one-time purchase with lifetime access. Pick a single course or save with a bundle.
-            </p>
+        <div class="faq-single-item">
+          <h3 class="faq-item-question">Will I receive a certificate?</h3>
+          <p class="faq-item-answer">
+            Eligible students receive a certificate upon successful completion of the course requirements.
+          </p>
         </div>
-      
-
-        
-    </main>
-
-    <div class="pricing-section">
-  <!-- Top Pricing Cards -->
-  <div class="pricing-cards-container">
-    
-    <!-- Single Course Card -->
-    <div class="plan-card">
-      <h3 class="plan-title">Single Course</h3>
-      <div class="price-box">
-        <span class="price">₹2,999</span>
-        <span class="original-price">₹5,499</span>
-      </div>
-      <ul class="features-list">
-        <li><span class="check">✓</span> Lifetime access to the course</li>
-        <li><span class="check">✓</span> All video lessons + project files</li>
-        <li><span class="check">✓</span> Certificate of completion</li>
-        <li><span class="check">✓</span> Access to course Q&A community</li>
-      </ul>
-      <button class="btn-primary">Choose a Course</button>
-    </div>
-
-    <!-- All-Access Bundle Card -->
-    <div class="plan-card bundle-card">
-      <div class="badge">BEST VALUE</div>
-      <h3 class="plan-title">All-Access Bundle</h3>
-      <div class="price-box">
-        <span class="price">₹12,999</span>
-        <span class="price-period">/ one-time</span>
-      </div>
-      <ul class="features-list">
-        <li><span class="check">✓</span> All 6 courses — lifetime access</li>
-        <li><span class="check">✓</span> Free access to future course updates</li>
-        <li><span class="check">✓</span> Priority doubt-solving support</li>
-        <li><span class="check">✓</span> Certificate for every completed course</li>
-      </ul>
-      <button class="btn-primary">Get All-Access</button>
-    </div>
-
-  </div>
-
-  <!-- Bottom Payment Info Box -->
-  <div class="payment-info-card">
-    <h3 class="info-title">How Payment Works</h3>
-    
-    <div class="payment-tags">
-      <span class="tag">UPI</span>
-      <span class="tag">Credit / Debit Card</span>
-      <span class="tag">Net Banking</span>
-      <span class="tag">Wallets</span>
-    </div>
-
-    <div class="info-details">
-      <p><strong>One-time payment</strong> — no recurring subscription. Pay once, access the course forever, including future updates to that course.</p>
-      <p><strong>Instant access</strong> — course unlocks immediately after payment confirmation, no waiting period.</p>
-      <p><strong>7-day refund window</strong> — if a course isn't the right fit, request a refund within 7 days of purchase, no questions asked.</p>
-    </div>
-  </div>
-</div>
-
-<!-- FAQ Section Start -->
-<section class="faq-section-wrapper">
-  <div class="faq-inner-container">
-    <div class="faq-subtitle-text">Questions</div>
-    <h2 class="faq-main-title">Before you enroll.</h2>
-
-    <div class="faq-list-group">
-      <div class="faq-single-item">
-        <h3 class="faq-item-question">Do I need prior experience?</h3>
-        <p class="faq-item-answer">
-          No — each course states its level clearly. Beginner tracks assume zero prior knowledge; advanced tracks build on fundamentals.
-        </p>
-      </div>
-
-      <div class="faq-single-item">
-        <h3 class="faq-item-question">How long do I have access?</h3>
-        <p class="faq-item-answer">
-          Lifetime. Once purchased, a course is yours to revisit anytime, including any future content updates.
-        </p>
-      </div>
-
-      <div class="faq-single-item">
-        <h3 class="faq-item-question">Is there any live interaction in these courses?</h3>
-        <p class="faq-item-answer">
-          These are self-paced recorded courses. For live, instructor-led sessions, check the <a href="#" class="faq-inline-link">Live Classes</a> page.
-        </p>
-      </div>
-
-      <div class="faq-single-item">
-        <h3 class="faq-item-question">What if I get stuck on a lesson?</h3>
-        <p class="faq-item-answer">
-          Every course includes access to a Q&A community where you can ask questions and get help.
-        </p>
       </div>
     </div>
-  </div>
-</section>
+  </section>
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+  <script>
+    function getIdentifier() {
+      const direct = localStorage.getItem('identifier');
+      if (direct) return direct;
+      try {
+        const u = JSON.parse(localStorage.getItem('loggedInUser') || '{}');
+        return u.identifier || '';
+      } catch (e) { return ''; }
+    }
+    function userTokenIfLoggedIn() {
+      return localStorage.getItem('loggedInUser') ? (localStorage.getItem('userToken') || '') : '';
+    }
+    function getToken() {
+      return localStorage.getItem('previewToken') || localStorage.getItem('adminToken') || userTokenIfLoggedIn();
+    }
 
-<div class="cta-wrapper">
-  <!-- Soft Background Glow -->
-  <div class="cta-bg-glow"></div>
 
-  <div class="cta-card">
-    <span class="cta-badge">🚀 Next Batch Starting Soon</span>
-    <h2 class="cta-title">Ready to build your first real project?</h2>
-    <p class="cta-desc">Message directly on WhatsApp for enrollment, pricing and batch timing.</p>
+    async function payForCourse(courseId, btn) {
+      const tk = getToken();
+      if (!tk) {
+        alert('Pehle login karein (security update ke baad ek baar dobara login karna hoga).');
+        location.href = 'Login_page.html';
+        return;
+      }
+      try {
+        btn.disabled = true;
+        btn.textContent = 'Wait...';
 
-    <!-- Buttons Container -->
-    <div class="btn-container">
-      <button class="btn btn-primary">Browse Courses</button>
-      <button class="btn btn-secondary">See Live Classes</button>
-    </div>
-  </div>
-</div>
+        const res = await fetch('http://localhost:5500/api/create-order', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + tk },
+          body: JSON.stringify({ courseId })
+        });
+        const data = await res.json();
+        if (!data.success) {
+          alert(data.message || 'Order nahi bana');
+          return;
+        }
 
-<!-- FAQ Section End -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-    <script src="globe.js"></script>
-    <script src="script.js"></script>
+        const options = {
+          key: data.key,
+          amount: data.order.amount,
+          currency: 'INR',
+          order_id: data.order.id,
+          name: 'Aakash VFX Studio',
+          description: data.courseTitle,
+          handler: async function (response) {
+            const v = await fetch('http://localhost:5500/api/verify-payment', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(response)
+            }).then(r => r.json());
+            alert(v.message);
+            if (v.success) location.reload();
+          }
+        };
+        new Razorpay(options).open();
+      } catch (err) {
+        alert('Payment shuru nahi hui. Server chalu hai?');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Buy Now';
+      }
+    }
+  </script>
+  <script>
+
+    const API = 'http://localhost:5500';
+
+    const grid = document.getElementById('courseGrid');
+    const identifier = getIdentifier();
+    const token = getToken();
+
+    Promise.all([
+      fetch(API + '/api/admin-courses').then(r => r.json()),
+      fetch(API + '/api/my-courses', {
+        headers: token ? { 'Authorization': 'Bearer ' + token } : {}
+      })
+        .then(r => r.json())
+        .catch(() => ({ courseIds: [] }))
+    ])
+      .then(([data, mine]) => {
+        const owned = (mine.courseIds || []).map(String);
+        grid.innerHTML = '';
+        const courses = (data.courses || []).sort((a, b) => a._id < b._id ? -1 : 1);
+        if (!courses.length) {
+          grid.textContent = 'Courses jald aa rahe hain.';
+          return;
+        }
+        courses.forEach(c => {
+          const card = document.createElement('div');
+          card.className = 'course-card';
+
+          const level = document.createElement('div');
+          level.className = 'course-level';
+          level.textContent = c.batch || '';
+
+          const h3 = document.createElement('h3');
+          h3.textContent = c.title || '';
+
+          const p = document.createElement('p');
+          p.className = 'desc';
+          p.textContent = c.desc || '';
+
+          const footer = document.createElement('div');
+          footer.className = 'course-footer';
+
+          const price = document.createElement('div');
+          price.className = 'course-price';
+          price.textContent = '₹' + Number(c.price || 0).toLocaleString('en-IN');
+
+          let action;
+          if (owned.includes(String(c._id))) {
+            action = document.createElement('a');
+            action.href = 'course-detail.html?id=' + c._id;
+            action.textContent = 'Open Course →';
+            action.style.cssText = 'padding:8px 16px;border-radius:8px;background:#00b894;color:#fff;font-weight:700;text-decoration:none;';
+          } else {
+
+            action = document.createElement('button');
+            action.textContent = 'Buy Now';
+            action.style.cssText = 'padding:8px 16px;border:none;border-radius:8px;background:#6c5ce7;color:#fff;font-weight:700;cursor:pointer;';
+            action.addEventListener('click', () => payForCourse(c._id, action));
+          }
+
+          footer.append(price, action);
+          card.append(level, h3, p, footer);
+          grid.appendChild(card);
+        });
+      })
+      .catch(() => { grid.textContent = 'Courses load nahi ho paaye. Server chalu hai?'; });
+  </script>
+
+  <script>
+    // device ka status: naya device ho to banner dikhao
+    (function () {
+      const API = 'http://localhost:5500';
+      function banner(html) {
+        const el = document.createElement('div');
+        el.style.cssText = 'max-width:1100px;margin:16px auto;padding:12px 16px;border-radius:10px;background:rgba(124,92,255,.14);border:1px solid rgba(124,92,255,.5);color:#f5f4ff;font-size:14px;line-height:1.5;';
+        el.innerHTML = html;
+        const g = document.getElementById('courseGrid');
+        g.parentNode.insertBefore(el, g);
+      }
+      const loginLink = ' <a href="Login_page.html" style="color:#a594ff">Login page</a>';
+      const hasUser = localStorage.getItem('loggedInUser');
+      const ut = localStorage.getItem('userToken');
+      const staff = localStorage.getItem('previewToken') || localStorage.getItem('adminToken');
+      if (!hasUser || staff) return;
+      if (!ut) { banner('Naye security update ke liye ek baar dobara login karein.' + loginLink); return; }
+      fetch(API + '/api/device-status', { headers: { Authorization: 'Bearer ' + ut } })
+        .then(r => r.json().then(d => ({ ok: r.ok, d })))
+        .then(({ ok, d }) => {
+          if (!ok) banner((d.message || 'Dobara login karein.') + loginLink);
+          else if (d.status !== 'approved') banner(d.message);
+        })
+        .catch(() => { });
+    })();
+  </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="globe.js"></script>
+  <script src="script.js"></script>
+  <script src="navbar.js"></script>
+  <script src="heartbeat.js"></script>
+  <script>
+    (function updateLoginButton() {
+      const loginBtn = document.getElementById('loginBtn');
+      if (!loginBtn) return;
+
+      const stored = localStorage.getItem('loggedInUser');
+      if (!stored) return;
+
+      let user;
+      try {
+        user = JSON.parse(stored);
+      } catch (e) {
+        return;
+      }
+      const fullname = user.fullname || 'Profile';
+      const firstName = fullname.split(' ')[0];
+      loginBtn.textContent = `Hi, ${firstName}`;
+      loginBtn.href = 'profile.html';
+      loginBtn.setAttribute('data-cursor-text', 'PROFILE');
+    })();
+  </script>
+  <script>
+    // navbar.js aur upar wala script chalne ke baad button dikhao
+    (function () {
+      function reveal() { document.documentElement.classList.remove('auth-pending'); }
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', function () { setTimeout(reveal, 0); });
+      } else {
+        setTimeout(reveal, 0);
+      }
+      setTimeout(reveal, 2000); 
+    })();
+  </script>
 </body>
-
 </html>

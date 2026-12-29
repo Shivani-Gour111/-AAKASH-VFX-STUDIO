@@ -410,7 +410,7 @@ body {
   width: 100%;
   overflow: hidden;
   background: transparent;
-  padding: 18px 0;
+  padding: 22px 0;
   display: flex;
   align-items: center;
   position: relative;
@@ -432,9 +432,7 @@ body {
   gap: 2rem;
   padding-right: 2rem;
   flex-shrink: 0;
-  min-width: 100vw;
 }
-
 
 .marquee-wrap:hover .marquee {
   animation-play-state: paused;
@@ -442,28 +440,26 @@ body {
 
 .marquee .hl {
   font-family: 'Inter', sans-serif;
-  font-weight: 500;
-  font-size: 0.60rem;
+  font-weight: 600;
+  font-size: 1rem;
   color: #F3F2EF;
-  letter-spacing: 1px;
-  padding: 0 20px;
+  letter-spacing: 1.5px;
+  padding: 0 24px;
   cursor: pointer;
   transition: color 0.3s ease;
+  white-space: nowrap;
 }
-
 
 .marquee .hl:hover {
   color: #00d8ff;
 }
 
-
 .marquee .sep {
   color: #795fff;
-  font-size: 0.70rem;
+  font-size: 1.1rem;
   display: inline-block;
   vertical-align: middle;
 }
-
 
 @keyframes scrollInfinite {
   0% {
@@ -830,7 +826,7 @@ body {
 .wb-card:hover {
   transform: translateX(0.5rem);
   background-color: #0b0b10;
-  border-bottom-color: #202028;
+  border-bottom-color: hsl(240, 11%, 14%);
 }
 
 .wb-card-head {
@@ -866,87 +862,5 @@ body {
 
 
 
-.cta-card {
-  background: radial-gradient(circle at 20% 0%, #302857 0%, #15151D 65%, #15151D);
-  border: 1px solid #1f2937;
-  border-radius: 16px;
-  padding: 3.5rem 2rem;
-  text-align: center;
-  width: 100%;
-  box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-}
 
 
-.cta-desc {
-  color: #9ca3af;
-  font-size: 1rem;
-  margin-bottom: 2rem;
-}
-
-/* ================= RESPONSIVE FIX ================= */
-
-.cta-wrapper {
-  width: 100%;
-  max-width: var(--site-max-width, 1200px);
-  margin: 5rem auto;
-  padding: var(--site-padding, 0 2rem);
-  box-sizing: border-box;
-
-}
-
-.cta-title {
-  font-size: 2.25rem;
-  font-weight: 750;
-  color: #ffffff;
-  margin: 0 0 1rem 0;
-  line-height: 1.25;
-}
-
-/* .cta-desc {
-  color: #9ca3af;
-  font-size: 1rem;                          
-  max-width: 550px;                          
-  line-height: 1.6;
-  margin: 0 0 2rem 0;
-} */
-
-/* Button Alignment & Styling */
-.btn-gradient {
-  display: inline-block;
-  background: linear-gradient(135deg, #7166FF, #38bdf8);
-  color: #0c0b0b;
-  font-weight: 600;
-  font-size: 0.95rem;
-  padding: 0.875rem 2rem;
-  border-radius: 60px;
-  text-decoration: none;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.btn-gradient:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(0, 210, 255, 0.3);
-}
-
-
-@media (max-width: 768px) {
-  .cta-wrapper {
-    margin: 3rem auto;
-  }
-
-  .cta-card {
-    padding: 2.5rem 1.25rem;
-  }
-
-  .cta-title {
-    font-size: 1.65rem;
-  }
-
-  .cta-desc {
-    font-size: 0.9rem;
-  }
-}

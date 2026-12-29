@@ -1,0 +1,781 @@
+:root {
+  /* Background ke colors (sabse dark se thoda halka) */
+  --bg:     #0a0a10;   /* poore page ka background */
+  --panel:  #12121a;   /* sidebar aur cards ka background */
+  --panel2: #171722;   /* cards ke andar wali cheezein, hover */
+  --border: #26263a;   /* sabhi patli lines / borders */
+
+  /* Text ke colors */
+  --text:   #f2f2f8;   /* main safed text */
+  --muted:  #9494ad;   /* halka grey text (sub-title, labels) */
+  --muted2: #63637c;   /* aur halka grey (placeholder jaisa) */
+
+  /* Accent (highlight) colors */
+  --accent1: #8b6bff;  /* purple */
+  --accent2: #4d8bff;  /* blue */
+
+  /* Status colors */
+  --green: #3ecb7e;    /* paid / online / saved */
+  --amber: #e0a83e;    /* pending / warning */
+  --red:   #ff6b6b;    /* delete / error */
+}
+
+
+/* =====================================================================
+   2. BASE  (poore page ki basic setting)
+   ===================================================================== */
+
+/* Har cheez ka size padding + border ke saath gine (layout predictable rehta hai) */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  height: 100%;
+  /* iPhone ke notch / neeche ki bar se content bachane ke liye */
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  scroll-padding-top: env(safe-area-inset-top, 0px);
+}
+
+body {
+  display: flex;                 /* sidebar aur main side-by-side */
+  height: 100%;
+  min-height: 100vh;
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, 'Segoe UI', system-ui, -apple-system, sans-serif;
+  line-height: 1.5;
+}
+
+a {
+  color: inherit;
+}
+
+/* Keyboard se Tab dabane par jo nila outline dikhta hai */
+:focus-visible {
+  outline: 2px solid var(--accent2);
+  outline-offset: 2px;
+}
+
+
+/* =====================================================================
+   3. SIDEBAR  (left wala menu)
+   ===================================================================== */
+.sidebar {
+  position: sticky;              /* scroll karne par bhi apni jagah rahe */
+  top: 0;
+  align-self: flex-start;
+  width: 250px;
+  height: 100vh;
+  flex-shrink: 0;                /* chhota na ho */
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 24px 14px;
+  background: var(--panel);
+  border-right: 1px solid var(--border);
+}
+
+/* Upar ka logo + naam */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 10px 24px;
+}
+
+.brand-dot {
+  width: 10px;
+  height: 10px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent1), var(--accent2));
+  box-shadow: 0 0 0 4px rgba(139, 107, 255, 0.2);   /* dot ke around halki glow */
+}
+
+.brand-name {
+  font-weight: 700;
+  font-size: 14.5px;
+  letter-spacing: 0.3px;
+}
+
+/* Menu ka har item (Overview, Courses, ...) */
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  color: var(--muted);
+  font-size: 14.5px;
+  cursor: pointer;
+  user-select: none;             /* double-click par text select na ho */
+  transition: background 0.15s, color 0.15s;
+}
+
+/* Agar item me icon (svg) lagao to uska style */
+.nav-item svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.nav-item:hover {
+  background: var(--panel2);
+  color: var(--text);
+}
+
+/* Jo page abhi khula hai uska item */
+.nav-item.active {
+  background: rgba(139, 107, 255, 0.14);
+  color: #fff;
+  font-weight: 600;
+}
+
+/* HTML me <span class="dotbar"> hai, par use dikhana nahi hai */
+.dotbar {
+  display: none;
+}
+
+/* Sidebar ke bilkul neeche wala chhota text */
+.sidebar-foot {
+  margin-top: auto;              /* neeche dhakel deta hai */
+  padding: 14px 10px 0;
+  border-top: 1px solid var(--border);
+  color: var(--muted2);
+  font-size: 12px;
+}
+
+
+/* =====================================================================
+   4. MAIN + TOPBAR  (right side ka content)
+   ===================================================================== */
+main {
+  flex: 1;                       /* bachi hui poori jagah le */
+  min-width: 0;
+  max-width: 1280px;
+  padding: 32px 40px 60px;
+  overflow-x: hidden;
+}
+
+/* Upar ka title + "Saved" pill wali patti */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 26px;
+}
+
+h1 {
+  margin: 0 0 4px;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+/* Title ke neeche ka chhota grey text */
+.sub {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14.5px;
+}
+
+/* Hara "Saved" pill, shuru me chhupa hota hai (opacity 0) */
+.save-pill {
+  padding: 5px 12px;
+  border: 1px solid rgba(62, 203, 126, 0.25);
+  border-radius: 20px;
+  background: rgba(62, 203, 126, 0.1);
+  color: var(--green);
+  font-size: 12.5px;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.save-pill.show {
+  opacity: 1;                    /* JS "show" class lagata hai to dikhta hai */
+}
+
+/* Har page (Overview, Courses...) shuru me chhupa hota hai,
+   jo "active" ho wahi dikhta hai */
+.view {
+  display: none;
+}
+
+.view.active {
+  display: block;
+}
+
+
+/* =====================================================================
+   5. STAT CARDS  (Overview ke upar wale number cards)
+   ===================================================================== */
+.stats {
+  display: grid;
+  /* Jitne cards fit ho sakein utne ek line me, baaki neeche wali line me */
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.stat {
+  padding: 18px 20px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+/* Bada number (purple-blue gradient text) */
+.stat .num {
+  font-size: 24px;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--accent1), var(--accent2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Number ke neeche ka label */
+.stat .lbl {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+
+/* =====================================================================
+   6. CARDS + TABLES
+   ===================================================================== */
+.card {
+  margin-bottom: 20px;
+  padding: 22px 24px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+.card h2 {
+  margin: 0 0 16px;
+  font-size: 15.5px;
+  font-weight: 600;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;     /* cells ke borders jud jaate hain */
+  font-size: 14px;
+}
+
+/* Table ka header (Name, Email...) */
+th {
+  padding: 0 12px 10px;
+  border-bottom: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 500;
+  text-align: left;
+}
+
+td {
+  padding: 13px 12px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+/* Mouse le jaane par row halki chamakti hai */
+tbody tr:hover td {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+/* Aakhri row ke neeche line nahi */
+tr:last-child td {
+  border-bottom: none;
+}
+
+/* "Paid" / "Pending" wale chhote gol labels */
+.badge {
+  display: inline-block;
+  padding: 3px 11px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.badge.paid {
+  background: rgba(62, 203, 126, 0.12);
+  color: var(--green);
+  border: 1px solid rgba(62, 203, 126, 0.3);
+}
+
+.badge.pending {
+  background: rgba(224, 168, 62, 0.12);
+  color: var(--amber);
+  border: 1px solid rgba(224, 168, 62, 0.3);
+}
+
+
+/* =====================================================================
+   7. ONLINE DOT  (Students table: Online / Offline)
+   Offline = grey dot, Online = hara dot (class "on" lagti hai)
+   ===================================================================== */
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* Text se pehle ek chhota gol dot */
+.status::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--muted2);
+}
+
+.status.on {
+  color: var(--green);
+}
+
+.status.on::before {
+  background: var(--green);
+  box-shadow: 0 0 0 3px rgba(62, 203, 126, 0.2);   /* dot ke around glow */
+}
+
+
+/* =====================================================================
+   8. COURSES EDITOR  (Courses page ki rows)
+   Har row me 5 columns: Title | Description | Price | Level | Delete
+   ===================================================================== */
+.course-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Header row aur course row dono ke columns ek jaise hone chahiye */
+.row-head,
+.course-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 110px 130px 34px;
+  gap: 10px;
+}
+
+.row-head {
+  padding: 0 12px 8px;
+  color: var(--muted2);
+  font-size: 12.5px;
+}
+
+.course-row {
+  align-items: center;
+  padding: 10px 12px;
+  background: var(--panel2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+/* Rows ke andar ke input / textarea.
+   Normal me border nahi dikhta, hover/focus par dikhta hai */
+.field {
+  width: 100%;
+  padding: 7px 9px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.field:hover {
+  border-color: var(--border);
+}
+
+.field:focus {
+  outline: none;
+  background: var(--bg);
+  border-color: var(--accent2);
+  box-shadow: 0 0 0 3px rgba(77, 139, 255, 0.18);   /* nili glow */
+}
+
+textarea.field {
+  min-height: 36px;
+  line-height: 1.4;
+  resize: vertical;
+}
+
+/* Price wala box: number right side me */
+.field.num {
+  text-align: right;
+}
+
+/* Delete (✕) button */
+.del-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--muted);
+  font-size: 15px;
+  cursor: pointer;
+  transition: 0.15s;
+}
+
+.del-btn:hover {
+  color: var(--red);
+  border-color: var(--red);
+}
+
+
+/* =====================================================================
+   9. BUTTONS  ("+ Add course", "Save boxes", "Save settings")
+   ===================================================================== */
+.add-btn {
+  margin-top: 14px;
+  padding: 11px 22px;
+  background: linear-gradient(135deg, var(--accent1), var(--accent2));
+  border: none;
+  border-radius: 10px;
+  color: #fff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.1s, filter 0.15s;
+}
+
+.add-btn:hover {
+  filter: brightness(1.1);       /* thoda chamakdaar */
+}
+
+.add-btn:active {
+  transform: scale(0.97);        /* dabane par thoda dab jaata hai */
+}
+
+/* Doosra button (jaise "Reset"): sirf border, bina rang */
+.add-btn.ghost {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+
+/* =====================================================================
+   10. TIMETABLE  (weekly grid)
+   ===================================================================== */
+.tt-wrap {
+  overflow-x: auto;              /* chhoti screen par sideways scroll */
+}
+
+.tt {
+  width: 100%;
+  min-width: 720px;
+  border-collapse: collapse;
+}
+
+.tt th {
+  padding: 10px 12px;
+  background: var(--panel2);
+}
+
+.tt td {
+  padding: 0;
+  border: 1px solid var(--border);
+}
+
+/* Left wala time column (9–11 AM...) */
+.tt td.time-col {
+  padding: 10px;
+  background: var(--panel2);
+  color: var(--muted);
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+
+/* Har cell ka likhne wala box */
+.slot {
+  width: 100%;
+  height: 100%;
+  min-height: 56px;
+  padding: 9px;
+  background: transparent;
+  border: none;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.35;
+  resize: none;
+}
+
+.slot:focus {
+  outline: 2px solid var(--accent2);
+  outline-offset: -2px;
+  background: var(--bg);
+}
+
+/* Jis cell me kuch likha ho wo halka purple dikhta hai */
+.slot:not(:placeholder-shown) {
+  background: rgba(139, 107, 255, 0.1);
+}
+
+
+/* =====================================================================
+   11. FORMS  (Settings page ke input boxes)
+   ===================================================================== */
+.form-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 520px;
+  margin-bottom: 16px;
+}
+
+.form-row label {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.form-row input,
+.form-row textarea {
+  padding: 11px 14px;
+  background: var(--panel2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 14.5px;
+  transition: 0.15s;
+}
+
+.form-row input:focus,
+.form-row textarea:focus {
+  outline: none;
+  border-color: var(--accent1);
+  box-shadow: 0 0 0 3px rgba(139, 107, 255, 0.22);   /* purple glow */
+}
+
+
+/* =====================================================================
+   12. LIVE CLASS  (left: 3 boxes ka editor, right: live preview)
+   ===================================================================== */
+.lc-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 400px);   /* left bada, right 400px tak */
+  gap: 26px;
+  align-items: start;
+}
+
+.lc-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Box 1 / Box 2 / Box 3 ka card */
+.lc-box {
+  padding: 20px 22px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+.lc-box h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 6px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+/* Heading ke aage wala chhota number badge (1, 2, 3) */
+.lc-box h2 b {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  background: rgba(139, 107, 255, 0.18);
+  border-radius: 7px;
+  color: #b3a6ff;
+  font-size: 13px;
+}
+
+.lc-box .form-row {
+  max-width: none;
+  margin: 12px 0 0;
+}
+
+.lc-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 4px;
+}
+
+.lc-actions .add-btn {
+  margin-top: 0;
+}
+
+/* Right side ka preview panel (scroll karne par sath chalta hai) */
+.lc-preview {
+  position: sticky;
+  top: 24px;
+  padding: 20px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+.lc-preview h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.lc-preview .hint {
+  margin: 2px 0 16px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.pcards {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Preview ka har card, left me rangeen patti ke saath */
+.pcard {
+  padding: 16px;
+  background: linear-gradient(160deg, #1b1b2d, #12121e);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent1);       /* 1st card: purple */
+  border-radius: 12px;
+}
+
+.pcard:nth-child(2) { border-left-color: #4cc9f0; }   /* 2nd card: cyan */
+.pcard:nth-child(3) { border-left-color: #f7a072; }   /* 3rd card: orange */
+
+.pcard h4 {
+  margin: 0 0 6px;
+  font-size: 15px;
+}
+
+.pcard p {
+  margin: 0;
+  color: #b9b9d2;
+  font-size: 13.5px;
+}
+
+
+/* =====================================================================
+   13. TOAST  (neeche right kone me aane wala message)
+   Shuru me neeche chhupa hota hai, JS "show" class lagata hai to upar aata hai
+   ===================================================================== */
+.toast {
+  position: fixed;
+  right: 28px;
+  bottom: 28px;
+  z-index: 50;                   /* sabke upar dikhe */
+  padding: 12px 18px;
+  background: var(--panel2);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--green);
+  border-radius: 10px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+  color: var(--text);
+  font-size: 14px;
+  opacity: 0;
+  transform: translateY(20px);
+  pointer-events: none;          /* chhupa ho tab click na roke */
+  transition: 0.25s;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: none;
+}
+
+/* Error wale toast me patti peeli */
+.toast.err {
+  border-left-color: var(--amber);
+}
+
+
+/* =====================================================================
+   14. MOBILE / CHHOTI SCREEN
+   ===================================================================== */
+
+@media (max-width: 1000px) {
+  .lc-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .lc-preview {
+    position: static;
+  }
+}
+
+/* Phone (760px se chhoti): sidebar upar ek line me aa jaata hai */
+@media (max-width: 760px) {
+  body {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    position: static;
+    flex-direction: row;         
+    width: 100%;
+    height: auto;
+    padding: 12px;
+    overflow-x: auto;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-item {
+    white-space: nowrap;
+  }
+
+  .brand,
+  .sidebar-foot {
+    display: none;
+  }
+
+  main {
+    padding: 18px 16px 40px;
+  }
+
+  /* Courses ki row: 5 columns ki jagah ek ke neeche ek */
+  .row-head,
+  .course-row {
+    grid-template-columns: 1fr;
+  }
+
+  .row-head {
+    display: none;
+  }
+}

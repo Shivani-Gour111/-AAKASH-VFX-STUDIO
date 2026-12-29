@@ -11,26 +11,20 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
-
   <div class="cursor-dot"></div>
   <div class="cursor-outline">
     <span class="cursor-text"></span>
   </div>
-
-
-   <!-- */ Navbar */ -->
     <header class="navbar">
   <div class="logo">
-    <span class="dot">•</span> AAKASH VFX STUDIO
+    <span class="dot">•</span> ANIMATICS INSTITUTE
   </div>
   
  <nav class="nav-links">
     <a href="Home.html#whats-here" class="hover-underline" data-cursor-text="VIEW">Home</a>
     <a href="student_work.html" class="hover-underline" data-cursor-text="VIEW">Student Work</a>
-    <a href="Live_Class.html" class="hover-underline" data-cursor-text="VIEW">Live Class</a>
-    <a href="Courses.html" class="hover-underline" data-cursor-text="VIEW">Courses</a>
   </nav>
-    <a href="my_profile.html" class="btn-enroll" data-cursor-text="CONNECT">Login</a>
+   <a href="Login_page.html" id="loginBtn" class="btn-enroll" data-cursor-text="CONNECT">Login</a>
 </header>
   <section class="hero-section">
   <div class="badge">
@@ -48,13 +42,7 @@
       3ds Max cohorts — added as each batch finishes.
     </p>
   </div>
-  <div class="filter-tags">
-    <button class="tag active">All</button>
-    <button class="tag">Unreal Engine</button>
-    <button class="tag">3ds Max</button>
-    <button class="tag">Environment Art</button>
-    <button class="tag">Motion Graphics</button>
-  </div>
+
   <div class="empty-state-card">
     <div class="icon-wrapper">
       <span class="sparkle-icon">✦</span>
@@ -65,40 +53,12 @@
     </p>
     <span class="sub-label">GALLERY WILL APPEAR HERE</span>
   </div>
-   <div class="projects-grid">
-  <div class="project-card">
-  <span class="slot-number">SLOT 01</span>
-  </div>
-  <div class="project-card">
-    <span class="slot-number">SLOT 02</span>
-  </div>
-  <div class="project-card">
-    <span class="slot-number">SLOT 03</span>
-  </div>
-  <div class="project-card">
-    <span class="slot-number">SLOT 04</span>
-  </div>
-  <div class="project-card">
-    <span class="slot-number">SLOT 05</span>
-  </div>
-  
-  <div class="project-card">
-    <span class="slot-number">SLOT 06</span>
-  </div>
-</div> 
-
-
- <div class="cta-wrapper">
-    <div class="cta-card">
-      <h2 class="cta-title">Ready to build your first real project?</h2>
-      <p class="cta-desc">Message directly on WhatsApp for enrollment, pricing and batch timing.</p>
-      <a href="https://wa.me/" target="_blank" class="btn-gradient">Message on WhatsApp &rarr;</a>
-    </div>
-  </div>
+  <div class="projects-grid" id="sw-grid"></div>
 </section>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="globe.js"></script>
   <script src="script.js"></script>
-
+  <script src="navbar.js"></script>
+  <script src="student_work.js"></script>
 </body>
 </html>

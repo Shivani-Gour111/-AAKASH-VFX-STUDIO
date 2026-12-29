@@ -24,12 +24,12 @@
         <div class="sidebar">
             <div class="profile-card">
                 <div class="avatar-container">
-                    <div class="avatar">R</div>
+                    <div class="avatar" id="avatarInitial">R</div>
                     <div class="edit-badge">✏️</div>
                 </div>
-                <h3>Riya Patel</h3>
+                <h3 id="sidebarName">Riya Patel</h3>
                 <p>Student since Aug 2026</p>
-                <div class="verified-badge">✓ Phone Verified</div>
+                <!-- <div class="verified-badge">✓ Phone Verified</div> -->
                 
                 <div class="stats-row">
                     <div class="stat-box">
@@ -46,16 +46,7 @@
                     </div>
                 </div>
             </div>
-
-            <div class="nav-menu">
-                <div class="nav-item active">👤 Personal Info</div>
-                <div class="nav-item">📚 My Enrollments</div>
-                <div class="nav-item">🔒 Security</div>
-                <div class="nav-item">🚪 Back to Dashboard</div>
-            </div>
-        </div>
-
-        <!-- Main Dashboard Content -->
+        </div>         
         <div class="main-content">
             <div class="header-title">
                 <h1>My Profile</h1>
@@ -71,25 +62,23 @@
                 <div class="form-grid">
                     <div class="input-group">
                         <label>FULL NAME</label>
-                        <input type="text" value="Riya Patel">
+                        <input type="text" id="fullNameInput" value="Riya Patel">
                     </div>
                     <div class="input-group">
                         <label>EMAIL ADDRESS</label>
-                        <input type="email" value="riya.patel@example.com">
+                        <input type="email" id="emailInput" value="riya.patel@example.com">
                     </div>
                     <div class="input-group">
                         <label>PHONE NUMBER</label>
-                        <input type="text" value="+91 98765 43210">
-                        <span class="otp-verified">✓ Verified via OTP</span>
+                        <input type="text" id="phoneInput" value="+91 98765 43210">
+                       
                     </div>
                     <div class="input-group">
                         <label>CITY</label>
-                        <input type="text" value="Rajkot, Gujarat">
+                        <input type="text" id="cityInput" value="Rajkot, Gujarat">
                     </div>
                 </div>
             </div>
-
-            <!-- My Enrollments Section -->
             <div class="section-card">
                 <div class="section-header">
                     <h2>My Enrollments</h2>
@@ -118,45 +107,22 @@
                     </div>
                 </div>
             </div>
+          <div class="nav-menu" style="padding-bottom: 22px; margin-bottom: 12px;">
+    <div class="nav-item active"> Personal Info</div>
+    <div class="nav-item" id="backToDashboardBtn"> Back to Dashboard</div>
 
-            <!-- Account Security Section -->
-            <div class="section-card">
-                <div class="section-header">
-                    <h2>Account Security</h2>
-                </div>
-                
-                <div class="security-row">
-                    <div class="security-info">
-                        <h4>Password</h4>
-                        <p>Last changed 3 months ago</p>
-                    </div>
-                    <button class="btn">Change Password</button>
-                </div>
+    <div class="nav-item" style="display:block; cursor:default;">
+        <div style="display:flex; align-items:center; justify-content:space-between;">
+            <span> Password</span>
+            <span>
+                <span id="passwordDisplay">••••••</span>
+                <button type="button" class="btn-link" id="togglePasswordBtn" style="margin-left:8px; background:none; border:none; color:#7c6cf0; font-weight:700; font-size:12px; cursor:pointer; padding:0;">SHOW</button>
+            </span>
+        </div>
+    </div>
 
-                <div class="security-row">
-                    <div class="security-info">
-                        <h4>Phone Verification</h4>
-                        <p>+91 98765 43210 — verified via OTP</p>
-                    </div>
-                    <button class="btn">Update Number</button>
-                </div>
-
-                <div class="security-row">
-                    <div class="security-info">
-                        <h4>Login Sessions</h4>
-                        <p>2 active devices</p>
-                    </div>
-                    <button class="btn">Manage Devices</button>
-                </div>
-
-                <div class="security-row">
-                    <div class="security-info">
-                        <h4>Delete Account</h4>
-                        <p>Permanently remove your account and data</p>
-                    </div>
-                    <button class="btn btn-danger">Delete Account</button>
-                </div>
-            </div>
+    <div class="nav-item" id="logoutBtn" style="margin-bottom: 12px;"> Logout</div>
+</div>
 
         </div>
     </div>
@@ -164,5 +130,131 @@
      <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <script src="globe.js"></script>
     <script src="script.js"></script>
+
+    <script>
+  // ---- Login karne wale user ka data load karo ----
+  let currentIdentifier = '';
+  let currentPassword = '';
+
+  (function loadLoggedInUser() {
+    const stored = localStorage.getItem('loggedInUser');
+
+    if (!stored) {
+      // Login page mein abhi issue hai, isliye seedha home pe bhej do
+      window.location.href = 'home.html';
+      return;
+    }
+
+    let user;
+    try {
+      user = JSON.parse(stored);
+    } catch (e) {
+      localStorage.removeItem('loggedInUser');
+      window.location.href = 'home.html';
+      return;
+    }
+
+    const fullname = user.fullname || 'User';
+    const identifier = user.identifier || '';
+    currentIdentifier = identifier;
+    currentPassword = user.password || '';
+    const isEmail = identifier.includes('@');
+
+    document.getElementById('sidebarName').textContent = fullname;
+    document.getElementById('avatarInitial').textContent = fullname.charAt(0).toUpperCase();
+    document.getElementById('fullNameInput').value = fullname;
+
+    if (isEmail) {
+      document.getElementById('emailInput').value = identifier;
+    } else {
+      document.getElementById('phoneInput').value = identifier;
+    }
+
+    if (user.city) {
+      document.getElementById('cityInput').value = user.city;
+    }
+
+    if (user.phone) {
+      document.getElementById('phoneInput').value = user.phone;
+    }
+  })();
+  const passwordDisplay = document.getElementById('passwordDisplay');
+  const togglePasswordBtn = document.getElementById('togglePasswordBtn');
+  let passwordVisible = false;
+
+  togglePasswordBtn.addEventListener('click', function () {
+    passwordVisible = !passwordVisible;
+    passwordDisplay.textContent = passwordVisible
+      ? (currentPassword || '—')
+      : '•'.repeat(currentPassword.length || 6);
+    togglePasswordBtn.textContent = passwordVisible ? 'HIDE' : 'SHOW';
+  });
+
+  // ---- Logout button ----
+  document.getElementById('logoutBtn').addEventListener('click', function () {
+    if (confirm('Kya aap sach mein logout karna chahte hain?')) {
+      localStorage.removeItem('loggedInUser');
+      window.location.href = 'home.html';
+    }
+  });
+
+  document.getElementById('backToDashboardBtn').addEventListener('click', function () {
+    window.location.href = 'home.html';
+  });
+
+  document.getElementById('updateNumberBtn').addEventListener('click', async function () {
+    const newNumber = prompt('Apna naya phone number ya email daalein:');
+    if (!newNumber || !newNumber.trim()) return;
+
+    try {
+      const response = await fetch('http://localhost:5500/api/update-number', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ identifier: currentIdentifier, newNumber: newNumber.trim() })
+      });
+
+      const data = await response.json();
+      alert(data.message);
+
+      if (data.success) {
+        const stored = JSON.parse(localStorage.getItem('loggedInUser'));
+        stored.identifier = data.identifier;
+        localStorage.setItem('loggedInUser', JSON.stringify(stored));
+        currentIdentifier = data.identifier;
+
+        const isEmail = data.identifier.includes('@');
+        if (isEmail) {
+          document.getElementById('emailInput').value = data.identifier;
+        } else {
+          document.getElementById('phoneInput').value = data.identifier;
+        }
+      }
+    } catch (err) {
+      alert('Server se connect nahi ho pa raha hai!');
+    }
+  });
+  document.getElementById('deleteAccountBtn').addEventListener('click', async function () {
+    const sure = confirm('⚠️ Kya aap pakka apna account permanently delete karna chahte hain? Ye wapas nahi ho sakta.');
+    if (!sure) return;
+
+    try {
+      const response = await fetch('http://localhost:5500/api/delete-account', {
+        method: 'DELETE',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ identifier: currentIdentifier })
+      });
+
+      const data = await response.json();
+      alert(data.message);
+
+      if (data.success) {
+        localStorage.removeItem('loggedInUser');
+        window.location.href = 'home.html';
+      }
+    } catch (err) {
+      alert('Server se connect nahi ho pa raha hai!');
+    }
+  });
+</script>
 </body>
 </html>

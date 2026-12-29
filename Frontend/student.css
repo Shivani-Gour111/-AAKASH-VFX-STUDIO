@@ -267,5 +267,169 @@ body {
 }
 
 
+/* =====================================================
+   STUDENT PROJECTS (admin se jo projects daale jaate hain)
+   ===================================================== */
+
+/* bhara hua project card */
+.project-card.sw-filled {
+  padding: 0;
+  border-style: solid;
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.project-card.sw-filled img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.sw-noimg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #12122a, #0a0a14);
+}
+
+/* card ke neeche title + student ka naam */
+.sw-info {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 50px 18px 18px;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.92));
+  text-align: left;
+  pointer-events: none;
+}
+
+.sw-info h4 {
+  font-size: 1rem;
+  margin-bottom: 4px;
+  color: #ffffff;
+}
+
+.sw-by {
+  font-size: 0.8rem;
+  color: var(--cyan);
+}
+
+/* "Open project" button (popup ke andar) */
+.sw-watch {
+  display: inline-block;
+  font-size: 0.85rem;
+  color: #ffffff;
+  background: var(--violet);
+  padding: 8px 18px;
+  border-radius: 9999px;
+  text-decoration: none;
+}
 
 
+/*
+   PROJECT POPUP  */
+.sw-viewer {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 99999;
+}
+
+.sw-viewer-hidden {
+  display: none;
+}
+
+.sw-viewer-box {
+  position: relative;
+  width: 100%;
+  max-width: 820px;
+  max-height: 92vh;
+  overflow-y: auto;
+  background: #0e0e18;
+  border: 1px solid #25253a;
+  border-radius: 16px;
+  color: #ffffff;
+  text-align: left;
+}
+
+.sw-viewer-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.65);
+  color: #ffffff;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.sw-viewer-media {
+  width: 100%;
+  background: #000000;
+}
+
+.sw-viewer-media img {
+  width: 100%;
+  max-height: 60vh;
+  object-fit: contain;
+  display: block;
+}
+
+.sw-viewer-media iframe {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  display: block;
+}
+
+.sw-viewer-media .sw-noimg {
+  position: static;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+}
+
+.sw-viewer-body {
+  padding: 20px 24px 26px;
+}
+
+.sw-viewer-body h3 {
+  font-size: 1.4rem;
+  margin-bottom: 4px;
+}
+
+.sw-viewer-by {
+  font-size: 0.85rem;
+  color: var(--cyan);
+  margin-bottom: 12px;
+}
+
+.sw-viewer-body p {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: #c4c5d4;
+}
+
+#swv-actions {
+  margin-top: 14px;
+}
+
+
+/* =====================================================
+   CURSOR FIX: tumhara custom cursor popup ke upar dikhe
+   ===================================================== */
+.cursor-dot,
+.cursor-outline {
+  z-index: 2147483647 !important;
+}

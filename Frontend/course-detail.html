@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Course - Aakash VFX Studio</title>
+<style>
+
+:root {
+  --bg: #07060c;        
+  --panel: #14121f;     
+  --panel-2: #0d0b15;  
+  --line: #25223a;      
+  --text: #f5f4ff;      
+  --muted: #9a98b3;     
+  --accent: #7c5cff;    
+  --accent-2: #a594ff;  
+  --accent-3: #22d3ee; 
+}
+
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+  min-height: 100vh;
+}
+a {
+  color: var(--accent-2);
+  text-decoration: none;
+}
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+/* ========== 3. TOP BAR AND PROGRESS ========== */
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 24px;
+  border-bottom: 1px solid var(--line);
+  background: var(--panel-2);
+}
+.topbar .title {
+  flex: 1;
+  font-weight: 600;
+  font-size: 16px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.progress {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.progress .bar {
+  width: 120px;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--line);
+  overflow: hidden;
+}
+.progress .bar span {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, var(--accent), var(--accent-3));
+  transition: width .3s;
+}
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 380px;  
+  align-items: start;
+}
+.left {
+  min-width: 0;
+}
+.side {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  background: var(--panel-2);
+  border-left: 1px solid var(--line);
+}
+.side-head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 16px 18px;
+  font-weight: 700;
+  background: var(--panel-2);
+  border-bottom: 1px solid var(--line);
+}
+.stage {
+  position: relative;
+  background: #000;
+}
+.stage .frame {
+  width: 100%;
+  margin: 0 auto;
+  aspect-ratio: 16 / 9;
+  max-height: 78vh;
+  background: #000;
+}
+.stage video,
+.stage iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #000;
+}
+.nav-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  width: 34px;
+  height: 60px;
+  border: 0;
+  background: var(--accent);
+  color: #fff;
+  font-size: 20px;
+}
+.nav-arrow:disabled {
+  opacity: .3;
+  cursor: not-allowed;
+}
+.nav-arrow.prev {
+  left: 0;
+  border-radius: 0 8px 8px 0;
+}
+
+.nav-arrow.next {
+  right: 0;
+  border-radius: 8px 0 0 8px;
+}
+.empty {
+  height: 100%;
+  display: grid;
+  place-content: center;
+  padding: 24px;
+  text-align: center;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.now {
+  margin: 0 auto;
+  padding: 18px 24px 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.now h2 {
+  flex: 1;
+  min-width: 200px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.now-text {
+  flex: 1;
+  min-width: 200px;
+}
+
+.lec-desc {
+  max-width: 70ch;
+  margin-top: 6px;
+  line-height: 1.7;
+  color: var(--muted);
+  white-space: pre-wrap;
+}
+
+.lec-desc:empty {
+  display: none;
+}
+.btn {
+  padding: 8px 14px;
+  font-size: 14px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.btn:hover {
+  border-color: var(--accent);
+}
+
+.btn.done {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.tabs {
+  margin: 14px auto 0;
+  padding: 0 24px;
+  display: flex;
+  gap: 4px;
+  border-bottom: 1px solid var(--line);
+  overflow-x: auto;
+}
+
+.tab {
+  padding: 12px 14px;
+  font-size: 15px;
+  color: var(--muted);
+  background: none;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  white-space: nowrap;
+}
+
+.tab:hover {
+  color: var(--text);
+}
+
+.tab[aria-selected="true"] {
+  color: var(--text);
+  font-weight: 600;
+  border-bottom-color: var(--accent);
+}
+
+.pane {
+  margin: 0 auto;
+  padding: 24px 24px 60px;
+}
+
+.pane[hidden] {
+  display: none;
+}
+
+.pane p {
+  max-width: 70ch;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.pane textarea {
+  width: 100%;
+  min-height: 160px;
+  padding: 14px;
+  font: inherit;
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  resize: vertical;
+}
+.section {
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-left: 0;
+  border-right: 0;
+}
+
+.section + .section {
+  border-top: 0;
+}
+
+/* Section header (click to open / close) */
+.sec-head {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  text-align: left;
+  background: var(--panel);
+  border: 0;
+}
+
+.sec-head strong {
+  display: block;
+  font-size: 15px;
+}
+
+.sec-head small {
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+/* Arrow icon */
+.chev {
+  color: var(--muted);
+  transition: transform .2s;
+}
+
+.section.open .chev {
+  transform: rotate(180deg);
+}
+
+/* Lecture list (hidden until the section is open) */
+.lectures {
+  display: none;
+}
+
+.section.open .lectures {
+  display: block;
+}
+
+/* Single lecture row */
+.lec {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 10px 18px;
+  text-align: left;
+  background: none;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+
+.lec:hover {
+  background: rgba(124, 92, 255, .10);
+}
+
+.lec.active {
+  background: rgba(124, 92, 255, .20);
+}
+
+.lec .name {
+  font-size: 14px;
+}
+
+.lec .dur {
+  display: block;
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* Checkbox */
+.check {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  margin-top: 2px;
+  display: grid;
+  place-content: center;
+  font-size: 12px;
+  color: transparent;
+  border: 2px solid var(--muted);
+  border-radius: 4px;
+}
+
+.lec.done .check {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+
+
+/* ========== WATERMARK + FULLSCREEN ========== */
+.stage .frame { position: relative; overflow: hidden; }
+.stage .frame:fullscreen { max-height: none; aspect-ratio: auto; width: 100%; height: 100%; }
+.wm {
+  position: absolute;
+  z-index: 5;
+  pointer-events: none;
+  user-select: none;
+  white-space: nowrap;
+  font-size: 14px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, .38);
+  text-shadow: 0 0 3px rgba(0, 0, 0, .7);
+  transition: left 1.5s ease, top 1.5s ease;
+}
+.fs-btn {
+  position: absolute;
+  top: 10px;
+  right: 44px;
+  z-index: 3;
+  width: 34px;
+  height: 30px;
+  border: 0;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, .55);
+  color: #fff;
+  font-size: 16px;
+}
+.fs-btn:hover { background: var(--accent); }
+
+/* ========== 9. RESPONSIVE ========== */
+
+/* Tablet: side panel moves below the video */
+@media (max-width: 960px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .side {
+    position: static;
+    height: auto;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .topbar {
+    padding: 12px 14px;
+  }
+
+  .progress .bar {
+    display: none;
+  }
+
+  .nav-arrow {
+    width: 26px;
+    height: 46px;
+  }
+
+  .pane,
+  .tabs,
+  .now {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+</style>
+
+</head>
+<body>
+
+<header class="topbar">
+  <a href="courses.html">&larr; Back to Courses</a>
+  <div class="title" id="courseTitle">Loading...</div>
+  <div class="progress"><span id="progText">0%</span><div class="bar"><span id="progBar"></span></div></div>
+</header>
+
+<div class="layout">
+  <div class="left">
+    <div class="stage">
+      <button class="nav-arrow prev" id="prevBtn" aria-label="Previous lecture">&#10094;</button>
+      <div class="frame" id="player"></div>
+      <button class="fs-btn" id="fsBtn" aria-label="Fullscreen" title="Fullscreen">&#9974;</button>
+      <button class="nav-arrow next" id="nextBtn" aria-label="Next lecture">&#10095;</button>
+    </div>
+
+    <div class="now">
+      <div class="now-text"><h2 id="lecTitle"></h2><p class="lec-desc" id="lecDescMain"></p></div>
+      <button class="btn" id="doneBtn">Mark as complete</button>
+    </div>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab" role="tab" data-tab="overview" aria-selected="true">Overview</button>
+      <button class="tab" role="tab" data-tab="notes" aria-selected="false">Notes</button>
+      <button class="tab" role="tab" data-tab="qa" aria-selected="false">Q&amp;A</button>
+    </nav>
+    <section class="pane" id="pane-overview"><p id="overviewText"></p><p id="lecDesc" style="margin-top:16px"></p></section>
+    <section class="pane" id="pane-notes" hidden>
+      <textarea id="notesBox" placeholder="Is lecture ke notes yaha likho. Auto save hote hain."></textarea>
+    </section>
+    <section class="pane" id="pane-qa" hidden><p>Questions abhi available nahi hain.</p></section>
+  </div>
+
+  <aside class="side">
+    <div class="side-head">Course content</div>
+    <div id="pane-content"></div>
+  </aside>
+</div>
+
+<script>
+/* ============ SETTINGS ============ */
+const API_BASE = "http://localhost:5500";   // courses.html wala hi port
+/* ================================== */
+
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const $ = id => document.getElementById(id);
+
+const userTokenIfLoggedIn = () => localStorage.getItem("loggedInUser") ? (localStorage.getItem("userToken") || "") : "";
+const authHeaders = () => {
+  const t = localStorage.getItem("previewToken") || localStorage.getItem("adminToken") || userTokenIfLoggedIn();
+  return t ? { Authorization: "Bearer " + t } : {};
+};
+
+/* ---- backend ke alag alag field names ko ek format me badalta hai ---- */
+const pickVideo = o => (typeof o === "string" ? o :
+  o.video || o.videoUrl || o.video_url || o.videoLink || o.videoPath ||
+  o.url || o.link || o.file || o.path || o.src || "");
+
+const toLecture = (l, i) => typeof l === "string"
+  ? { title: "Lecture " + (i + 1), duration: "", video: l }
+  : { title: l.title || l.name || l.heading || "Lecture " + (i + 1),
+      duration: l.duration || l.length || l.time || "",
+      video: pickVideo(l) };
+
+function normalize(c) {
+  c = c.course || c.data || c;
+  const secList = c.sections || c.modules || c.chapters || c.weeks;
+  let sections = [];
+  if (Array.isArray(secList) && secList.length) {
+    sections = secList.map((s, si) => ({
+      title: s.title || s.name || "Section " + (si + 1),
+      lectures: (s.lectures || s.videos || s.lessons || s.items || s.content || []).map(toLecture)
+    }));
+  } else {
+    const flatList = c.lectures || c.videos || c.lessons || c.content || c.playlist || [];
+    if (Array.isArray(flatList) && flatList.length) {
+      sections = [{ title: "Lectures", lectures: flatList.map(toLecture) }];
+    } else if (pickVideo(c)) {
+      sections = [{ title: "Lectures", lectures: [{ title: c.title || "Lecture 1", duration: "", video: pickVideo(c) }] }];
+    }
+  }
+  return { id: c._id || c.id, title: c.title || c.name || "Course", overview: c.desc || c.description || c.overview || "", sections };
+}
+const countLectures = c => c.sections.reduce((n, s) => n + s.lectures.length, 0);
+
+async function fetchJSON(url) {
+  const r = await fetch(url, { headers: authHeaders() });
+  let body = null;
+  try { body = await r.json(); } catch (e) {}
+  if (!r.ok) {
+    const err = new Error((body && body.message) || (url + " -> " + r.status));
+    err.status = r.status;
+    err.code = body && body.code;
+    throw err;
+  }
+  return body;
+}
+
+function topicsToSections(d) {
+  const topics = d.topics || [];
+  return topics.map((t, i) => ({
+    title: t.title || "Topic " + (i + 1),
+    lectures: (t.videos || []).map((v, j) => ({
+      title: v.title || "Lecture " + (j + 1),
+      description: v.description || "",
+      duration: v.duration || "",
+      embed: v.embedUrl || "",
+      video: v.url || v.secure_url || v.videoUrl || ""
+    }))
+  }));
+}
+
+const getIdentifier = () => {
+  const direct = localStorage.getItem("identifier");
+  if (direct) return direct;
+  try { return JSON.parse(localStorage.getItem("loggedInUser") || "{}").identifier || ""; } catch (e) { return ""; }
+};
+
+async function loadCourse(id) {
+  // 1) course ki basic info (title, desc) list se
+  const list = await fetchJSON(API_BASE + "/api/admin-courses");
+  const raw = (list.courses || []).find(c => String(c._id) === String(id));
+  if (!raw) throw new Error("Is id ka course list me nahi mila: " + id);
+  console.log("Course raw (backend se):", raw);
+  const course = normalize(raw);
+
+  const p = "/api/course-content/" + id;
+  const dd = await fetchJSON(API_BASE + p);
+  console.log("Course content (" + p + "):", dd);
+  course.watermark = dd.watermark || "";
+  if (Array.isArray(dd.topics) && dd.topics.length) course.sections = topicsToSections(dd);
+  return course;
+}
+
+const fmtVideo = url => {
+  const yt = url.match(/(?:youtu\.be\/|v=|embed\/)([\w-]{11})/);
+  if (yt) return { type: "yt", src: "https://www.youtube.com/embed/" + yt[1] + "?rel=0" };
+  if (/^https?:\/\//i.test(url)) return { type: "file", src: url };
+  return { type: "file", src: API_BASE + (url.startsWith("/") ? "" : "/") + url.replace(/\\/g, "/") };
+};
+
+let course, flat = [], done = new Set(), current = 0, KEY = "";
+const idOf = i => flat[i].si + "-" + flat[i].li;
+
+let wmTimer = null;
+function attachWatermark(box) {
+  clearInterval(wmTimer);
+  if (!course || !course.watermark) return;
+  const wm = document.createElement("div");
+  wm.className = "wm";
+  wm.textContent = course.watermark;
+  box.appendChild(wm);
+  const move = () => {
+    wm.style.left = (4 + Math.random() * 50) + "%";
+    wm.style.top = (8 + Math.random() * 78) + "%";
+  };
+  move();
+  wmTimer = setInterval(move, 6000);
+}
+
+function renderPlayer() {
+  const box = $("player");
+  clearInterval(wmTimer);
+  const l = flat[current];
+  if (!l) {
+    box.innerHTML = '<div class="empty"><p>Is course me abhi koi lecture nahi mila.<br>Developer ke liye: F12 &gt; Console me "Course raw" dekho.</p></div>';
+    $("lecTitle").textContent = "";
+    $("lecDescMain").textContent = "";
+    $("prevBtn").disabled = $("nextBtn").disabled = true;
+    return;
+  }
+  if (!l.video && !l.embed) {
+    box.innerHTML = '<div class="empty"><p>Is lecture ka video abhi upload nahi hua.</p></div>';
+  } else if (l.embed) {
+    // Bunny Stream ki video (fullscreen hum khud karte hain, taaki watermark dikhta rahe)
+    box.innerHTML = '<iframe src="' + esc(l.embed) + '" loading="lazy" ' +
+      'allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture"></iframe>';
+    attachWatermark(box);
+  } else {
+    // purani Cloudinary / YouTube video
+    const v = fmtVideo(l.video);
+    box.innerHTML = v.type === "yt"
+      ? '<iframe src="' + v.src + '" allow="autoplay; encrypted-media"></iframe>'
+      : '<video src="' + esc(v.src) + '" controls controlsList="nodownload nofullscreen" playsinline></video>';
+    attachWatermark(box);
+    const el = box.querySelector("video");
+    if (el) {
+      el.addEventListener("ended", () => { markDone(current, true); go(current + 1); });
+      el.addEventListener("error", () => console.error("Video load nahi hua:", v.src));
+    }
+  }
+  $("lecTitle").textContent = (current + 1) + ". " + l.title;
+  $("lecDesc").textContent = l.description || "";
+  $("lecDescMain").textContent = l.description || "";
+  $("prevBtn").disabled = current === 0;
+  $("nextBtn").disabled = current === flat.length - 1;
+  const dn = done.has(idOf(current));
+  $("doneBtn").textContent = dn ? "Completed" : "Mark as complete";
+  $("doneBtn").classList.toggle("done", dn);
+  $("notesBox").value = localStorage.getItem("notes:" + course.id + ":" + idOf(current)) || "";
+}
+
+function renderContent() {
+  const wrap = $("pane-content");
+  const first = !wrap.children.length;
+  const openSecs = new Set([...wrap.querySelectorAll(".section.open")].map(e => e.dataset.si));
+  if (first && flat[current]) openSecs.add(String(flat[current].si));
+  let n = 0;
+  wrap.innerHTML = course.sections.map((s, si) => {
+    const doneCount = s.lectures.filter((_, li) => done.has(si + "-" + li)).length;
+    const items = s.lectures.map((l, li) => {
+      const idx = n++;
+      return '<button class="lec' + (done.has(si + "-" + li) ? " done" : "") + (idx === current ? " active" : "") + '" data-idx="' + idx + '">' +
+        '<span class="check">&#10003;</span><span><span class="name">' + (idx + 1) + '. ' + esc(l.title) + '</span>' +
+        '<span class="dur">' + esc(l.duration) + '</span></span></button>';
+    }).join("");
+    return '<div class="section' + (openSecs.has(String(si)) ? " open" : "") + '" data-si="' + si + '">' +
+      '<button class="sec-head"><span><strong>Section ' + (si + 1) + ': ' + esc(s.title) + '</strong>' +
+      '<small>' + doneCount + ' / ' + s.lectures.length + '</small></span><span class="chev">&#9660;</span></button>' +
+      '<div class="lectures">' + items + '</div></div>';
+  }).join("");
+  const pct = flat.length ? Math.round(done.size / flat.length * 100) : 0;
+  $("progText").textContent = pct + "% complete";
+  $("progBar").style.width = pct + "%";
+}
+
+function go(i) {
+  if (i < 0 || i >= flat.length) return;
+  current = i;
+  renderPlayer();
+  renderContent();
+}
+function markDone(i, force) {
+  const id = idOf(i);
+  if (force || !done.has(id)) done.add(id); else done.delete(id);
+  localStorage.setItem(KEY, JSON.stringify([...done]));
+  renderPlayer();
+  renderContent();
+}
+
+async function boot() {
+  const courseId = new URLSearchParams(location.search).get("id");
+  try {
+    if (!courseId) throw new Error("URL me ?id= nahi hai. Courses page se 'Open Course' dabao.");
+    course = await loadCourse(courseId);
+  } catch (err) {
+    console.error("Course load nahi hua:", err);
+    $("courseTitle").textContent = "Course load nahi hua";
+    const hint = err.status ? "" : "<br>Backend (port 5500) chalu hai? Courses page se dobara kholo.";
+    $("pane-content").innerHTML = '<p style="color:var(--muted);padding:16px">' + esc(err.message) + hint + '</p>';
+    if (err.status === 401) setTimeout(() => { location.href = "Login_page.html"; }, 2500);
+    $("player").innerHTML = '<div class="empty"><p>' + esc(err.message) + '</p></div>';
+    $("prevBtn").disabled = $("nextBtn").disabled = true;
+    return;
+  }
+
+  $("fsBtn").onclick = () => {
+    const el = $("player");
+    if (document.fullscreenElement) document.exitFullscreen();
+    else if (el.requestFullscreen) el.requestFullscreen();
+  };
+
+  $("courseTitle").textContent = course.title;
+  document.title = course.title + " - Aakash VFX Studio";
+  $("overviewText").textContent = course.overview;
+
+  course.sections.forEach((s, si) => s.lectures.forEach((l, li) => flat.push({ si, li, ...l })));
+  KEY = "progress:" + course.id;
+  done = new Set(JSON.parse(localStorage.getItem(KEY) || "[]"));
+
+  $("prevBtn").onclick = () => go(current - 1);
+  $("nextBtn").onclick = () => go(current + 1);
+  $("doneBtn").onclick = () => flat.length && markDone(current, false);
+
+  $("pane-content").addEventListener("click", e => {
+    const head = e.target.closest(".sec-head");
+    if (head) { head.parentElement.classList.toggle("open"); return; }
+    const lec = e.target.closest(".lec");
+    if (lec) { go(Number(lec.dataset.idx)); window.scrollTo({ top: 0, behavior: "smooth" }); }
+  });
+  document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () => {
+    document.querySelectorAll(".tab").forEach(x => x.setAttribute("aria-selected", x === t));
+    document.querySelectorAll(".pane").forEach(p => p.hidden = p.id !== "pane-" + t.dataset.tab);
+  }));
+  $("notesBox").addEventListener("input", e => {
+    if (flat.length) localStorage.setItem("notes:" + course.id + ":" + idOf(current), e.target.value);
+  });
+
+  renderPlayer();
+  renderContent();
+}
+boot();
+</script>
+<script src="heartbeat.js"></script>
+</body>
+</html>

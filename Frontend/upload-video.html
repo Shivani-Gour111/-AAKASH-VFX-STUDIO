@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>STUDENT CRUSH - Courses</title>
+<style>
+/* ===== Variables ===== */
+:root {
+  --bg: #070b13;
+  --card: #0d1220;
+  --line: #1c2438;
+  --ink: #f1f3f9;
+  --mute: #9aa3b8;
+  --green: #4ade80;
+  --pur: #6c4df0;
+  --blue: #3b82f6;
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Phone ke notch / home bar se bachne ke liye */
+html {
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Segoe UI", system-ui, sans-serif;
+}
+
+/* ===== Header ===== */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 20px 5%;
+  border-bottom: 1px solid var(--line);
+}
+
+.logo {
+  font-weight: 800;
+  font-size: 14px;
+  letter-spacing: 0.5px;
+}
+
+.logo::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 10px;
+  border-radius: 50%;
+  background: var(--blue);
+}
+
+nav {
+  display: flex;
+  gap: 22px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+nav a {
+  color: var(--ink);
+  cursor: pointer;
+}
+
+nav a:hover {
+  color: var(--blue);
+}
+
+.login {
+  background: var(--blue);
+  color: #fff;
+  border: 0;
+  border-radius: 20px;
+  padding: 11px 24px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* ===== Layout ===== */
+main {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 36px 20px;
+}
+
+h2.sec {
+  font-size: 22px;
+  margin: 0 0 6px;
+}
+
+.sub {
+  color: var(--mute);
+  font-size: 14px;
+  margin: 0 0 20px;
+}
+
+/* ===== Course cards ===== */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 24px;
+  margin-bottom: 44px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 30px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.lvl {
+  color: var(--green);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+
+.card h3 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.card p {
+  flex: 1;
+  margin: 0;
+  color: var(--mute);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 12px;
+}
+
+.price {
+  font-size: 26px;
+  font-weight: 800;
+}
+
+/* ===== Buttons ===== */
+.btn {
+  background: var(--pur);
+  color: #fff;
+  border: 0;
+  border-radius: 6px;
+  padding: 12px 20px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn:hover {
+  filter: brightness(1.12);
+}
+
+.btn.own {
+  background: #16a34a;
+}
+
+.btn:focus-visible,
+.no:focus-visible,
+.lesson:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.no {
+  background: none;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 12px 18px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.no:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.back {
+  background: none;
+  border: 0;
+  padding: 0 0 14px;
+  color: var(--blue);
+  font: inherit;
+  cursor: pointer;
+}
+
+.empty {
+  margin-bottom: 44px;
+  padding: 30px;
+  border: 1px dashed var(--line);
+  border-radius: 8px;
+  text-align: center;
+  color: var(--mute);
+}
+
+/* ===== Video player ===== */
+.player {
+  display: grid;
+  grid-template-columns: 1fr 310px;
+  gap: 20px;
+}
+
+@media (max-width: 780px) {
+  .player {
+    grid-template-columns: 1fr;
+  }
+}
+
+.screen {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #000;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.screen video,
+.screen canvas {
+  width: 100%;
+  height: 100%;
+}
+
+.ctl {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  font-size: 13px;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.85));
+}
+
+.ctl button {
+  width: 30px;
+  background: none;
+  color: #fff;
+  border: 0;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.ctl input {
+  flex: 1;
+  accent-color: var(--green);
+}
+
+.ctl select {
+  background: var(--card);
+  color: #fff;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+
+/* ===== Lesson list ===== */
+.list {
+  max-height: 430px;
+  overflow: auto;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.lesson {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 16px;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.lesson:last-child {
+  border-bottom: 0;
+}
+
+.lesson:hover {
+  background: #111830;
+}
+
+.lesson.cur {
+  background: #151c33;
+}
+
+.lesson small {
+  display: block;
+  color: var(--mute);
+}
+
+.lesson .st {
+  margin-left: auto;
+  color: var(--green);
+}
+
+/* ===== Modal & toast ===== */
+#modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: none;
+  place-items: center;
+  padding: 16px;
+  background: rgba(0, 0, 0, 0.7);
+}
+
+#modal.show {
+  display: grid;
+}
+
+.box {
+  width: 100%;
+  max-width: 380px;
+  padding: 26px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.box h3 {
+  margin: 0 0 8px;
+}
+
+.box p {
+  margin: 0;
+  color: var(--mute);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.acts {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+#toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  z-index: 110;
+  display: none;
+  transform: translateX(-50%);
+  padding: 11px 18px;
+  background: #16a34a;
+  color: #fff;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">ANIMATICS INSTITUTE</div>
+  <nav><a id="home">Home</a><a id="work">Student Work</a></nav>
+  <button class="login">Login</button>
+</header>
+<main id="app"></main>
+<div id="modal"><div class="box"><h3 id="m-t"></h3><p id="m-p"></p><div class="acts"><button class="no" id="m-no">Cancel</button><button class="btn" id="m-yes">Pay Now</button></div></div></div>
+<div id="toast"></div>
+
+<script>
+const L = (...items) =>
+  items.map((item, i) => {
+    const lesson = typeof item === 'string' ? { t: item } : item;
+    const autoDuration = (6 + ((i * 5) % 9)) + ':' + (i % 2 ? '30' : '10');
+    return { d: autoDuration, ...lesson };
+  });
+const COURSES = [
+  {
+    id: 'html',
+    lvl: 'Beginner to Advanced',
+    name: 'HTML',
+    price: 20000,
+    desc: 'Web pages ka structure seekho - headings, links, images, lists, tables aur forms se apna pehla complete website banao.',
+    lessons: L(
+      'HTML kya hai?',
+      'Pehla webpage', 
+      'Headings aur paragraph',
+      'Links aur images',
+      'Lists aur tables',
+      'Forms',
+      'Semantic tags'
+    )
+  },
+  {
+    id: 'js',
+    lvl: 'Beginner Friendly',
+    name: 'JS',
+    price: 39,
+    desc: 'JavaScript ke basics se shuru karo - variables, functions, DOM aur events, aur websites ko interactive banao.',
+    lessons: L(
+      'Variables',
+      'Functions',
+      'Arrays aur objects',
+      'DOM',
+      'Events',
+      'Fetch API'
+    )
+  },
+  {
+    id: 'blender',
+    lvl: 'Intermediate',
+    name: 'Blender for VFX Artists',
+    price: 3499,
+    desc: 'Sculpting, shading, and compositing workflows for VFX-focused Blender production.',
+    lessons: L(
+      'Blender interface',
+      'Sculpting',
+      'Shading',
+      'Compositing',
+      'Final render'
+    )
+  },
+  {
+    id: 'maya',
+    lvl: 'Intermediate to Advanced',
+    name: 'Maya Animation Pipeline',
+    price: 5499,
+    desc: 'Rigging, character animation, and pipeline fundamentals for studio-style animation work.',
+    lessons: L(
+      'Maya basics',
+      'Rigging',
+      'Character animation',
+      'Pipeline setup',
+      'Export'
+    )
+  },
+  {
+    id: 'comp',
+    lvl: 'Advanced',
+    name: 'VFX Compositing Essentials',
+    price: 3999,
+    desc: 'Layer-based compositing, tracking, and integration techniques used in real production pipelines.',
+    lessons: L(
+      'Layers',
+      'Tracking',
+      'Keying',
+      'Integration',
+      'Final shot'
+    )
+  },
+  {
+    id: 'ai',
+    lvl: 'All Levels',
+    name: 'AI for Content Creators',
+    price: 2999,
+    desc: 'Generative AI tools for video, image, and content production - practical workflows, not just theory.',
+    lessons: L(
+      'AI tools overview',
+      'Image generation',
+      'Video generation',
+      'Workflow',
+      'Publishing'
+    )
+  }
+];
+let bought = [];
+let done = {};
+try {
+  bought = JSON.parse(localStorage.getItem('b2') || '[]');
+  done = JSON.parse(localStorage.getItem('d2') || '{}');
+} catch (e) {}
+
+const save = () => {
+  try {
+    localStorage.setItem('b2', JSON.stringify(bought));
+    localStorage.setItem('d2', JSON.stringify(done));
+  } catch (e) {}
+};
+
+// ==-+=== Helpers =====
+const $ = s => document.querySelector(s);
+const app = $('#app');
+const modal = $('#modal');
+const fmt = n => '₹' + n.toLocaleString('en-IN');
+const fmtTime = t => Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0');
+const esc = s =>
+  String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+
+let timer = null;      // video player ka timer
+let toastTimer = null; // toast chhupane ka timer
+
+function toast(msg) {
+  const el = $('#toast');
+  el.textContent = msg;
+  el.style.display = 'block';
+  clearTimeout(toastTimer); // pehle wala toast jaldi gayab na ho
+  toastTimer = setTimeout(() => (el.style.display = 'none'), 2200);
+}
+
+function markDone(id, idx) {
+  const list = (done[id] = done[id] || []);
+  if (!list.includes(idx)) list.push(idx);
+  save();
+}
+
+// ===== Home page =====
+function card(c, own) {
+  return `
+  <div class="card">
+    <div class="lvl">${esc(c.lvl)}</div>
+    <h3>${esc(c.name)}</h3>
+    <p>${esc(c.desc)}</p>
+    <div class="row">
+      <span class="price">${own ? c.lessons.length + ' videos' : fmt(c.price)}</span>
+      <button class="btn ${own ? 'own' : ''}" data-id="${c.id}" data-act="${own ? 'open' : 'buy'}">
+        ${own ? 'Watch Now' : 'Buy Now'}
+      </button>
+    </div>
+  </div>`;
+}
+
+function home() {
+  clearInterval(timer);
+  const mine = COURSES.filter(c => bought.includes(c.id));
+  const rest = COURSES.filter(c => !bought.includes(c.id));
+
+  const mineHtml = mine.length
+    ? `<div class="grid">${mine.map(c => card(c, true)).join('')}</div>`
+    : `<div class="empty">Abhi koi course nahi liya. Neeche se Buy Now dabao.</div>`;
+
+  const restHtml = rest.length
+    ? `<h2 class="sec">All Courses</h2>
+       <p class="sub">Pick a track and start learning today.</p>
+       <div class="grid">${rest.map(c => card(c, false)).join('')}</div>`
+    : '';
+
+  app.innerHTML =
+    `<h2 class="sec">My Courses</h2>
+     <p class="sub">Sirf wahi courses jo tumne kharide hain.</p>` +
+    mineHtml +
+    restHtml;
+}
+
+// ===== Course player =====
+function openCourse(id, idx = 0) {
+  if (!bought.includes(id)) { buy(id); return; }
+  clearInterval(timer);
+
+  const c = COURSES.find(x => x.id === id);
+  if (!c) { home(); return; }
+
+  const last = c.lessons.length - 1;
+  idx = Math.min(Math.max(idx, 0), last);
+  const l = c.lessons[idx];
+  const doneList = done[id] || [];
+  const [min, sec] = l.d.split(':').map(Number);
+  const dur = min * 60 + sec;
+
+   
+  const screenHtml = l.url
+    ? `<video src="${esc(l.url)}" controls playsinline></video>`
+    : `<canvas id="cv" width="960" height="540"></canvas>
+       <div class="ctl">
+         <button id="pp" aria-label="Play">▶</button>
+         <span id="tm">0:00 / ${l.d}</span>
+         <input id="sk" type="range" min="0" max="${dur}" value="0" step="1" aria-label="Seek">
+         <select id="sp" aria-label="Speed">
+           <option value="1">1x</option><option value="1.5">1.5x</option><option value="2">2x</option>
+         </select>
+         <button id="fs" aria-label="Fullscreen">⛶</button>
+       </div>`;
+
+  const lessonsHtml = c.lessons
+    .map(
+      (x, i) => `
+      <div class="lesson ${i === idx ? 'cur' : ''}" data-i="${i}" tabindex="0">
+        <span>${i + 1}</span>
+        <div>${esc(x.t)}<small>${x.d} min</small></div>
+        <span class="st">${doneList.includes(i) ? '✓' : ''}</span>
+      </div>`
+    )
+    .join('');
+
+  app.innerHTML = `
+    <button class="back" id="back">← My Courses</button>
+    <div class="sub" style="margin:0 0 4px">${esc(c.name)} · <span id="cnt">${doneList.length}</span>/${c.lessons.length} complete</div>
+    <div class="player">
+      <div>
+        <div class="screen" id="scr">${screenHtml}</div>
+        <h2 style="margin:16px 0 6px;font-size:22px">${idx + 1}. ${esc(l.t)}</h2>
+        <div class="sub">${esc(c.name)} · ${l.d} min</div>
+        <div class="acts" style="justify-content:flex-start;margin:0">
+          <button class="no" id="pv" ${idx ? '' : 'disabled'}>← Previous</button>
+          <button class="btn" id="nx">${idx < last ? 'Next lesson →' : 'Finish course'}</button>
+        </div>
+      </div>
+      <div class="list">${lessonsHtml}</div>
+    </div>`;
+  const finish = () => {
+    markDone(id, idx);
+    $('#cnt').textContent = done[id].length;
+    app.querySelectorAll('.lesson .st')[idx].textContent = '✓';
+    toast('Lesson complete ✓');
+  };
+
+  $('#back').onclick = home;
+  $('#pv').onclick = () => openCourse(id, idx - 1);
+  $('#nx').onclick = () => {
+    finish();
+    idx < last ? openCourse(id, idx + 1) : home();
+  };
+
+  const goToLesson = el => {
+    const row = el.closest('.lesson');
+    if (row) openCourse(id, +row.dataset.i);
+  };
+  const list = app.querySelector('.list');
+  list.onclick = e => goToLesson(e.target);
+  list.onkeydown = e => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); goToLesson(e.target); }
+  };
+
+  const video = $('#scr video');
+  if (video) { video.onended = finish; return; }
+
+  const cv = $('#cv');
+  const g = cv.getContext('2d');
+  const sk = $('#sk'), tm = $('#tm'), pp = $('#pp');
+  const code = [
+    '<!DOCTYPE html>',
+    '<html>',
+    '  <body>',
+    '    <h1>' + l.t + '</h1>',
+    '    <p>Aao seekhte hain!</p>',
+    '  <\/body>',
+    '<\/html>'
+  ];
+  let t = 0, playing = false, speed = 1;
+
+  function draw() {
+    // background + title
+    g.fillStyle = '#0b1020'; g.fillRect(0, 0, 960, 540);
+    g.fillStyle = '#4ade80'; g.font = '600 22px Segoe UI,sans-serif';
+    g.fillText(c.name.toUpperCase() + ' · LESSON ' + (idx + 1), 48, 70);
+    g.fillStyle = '#fff'; g.font = '800 44px Segoe UI,sans-serif';
+    g.fillText(l.t.slice(0, 32), 48, 130);
+
+    // code box (typing effect)
+    g.fillStyle = '#0d1220'; g.fillRect(48, 170, 864, 300);
+    g.strokeStyle = '#1c2438'; g.strokeRect(48, 170, 864, 300);
+    g.font = '22px Consolas,monospace';
+    g.fillStyle = '#8ab4ff';
+    const chars = Math.floor(t * 6);
+    let used = 0;
+    code.forEach((line, i) => {
+      const shown = Math.max(0, Math.min(line.length, chars - used));
+      used += line.length;
+      g.fillText(line.slice(0, shown), 76, 212 + i * 38);
+    });
+
+    if (!playing) {
+      g.fillStyle = 'rgba(0,0,0,.45)'; g.fillRect(0, 0, 960, 540);
+      g.fillStyle = '#6c4df0'; g.beginPath(); g.arc(480, 270, 46, 0, Math.PI * 2); g.fill();
+      g.fillStyle = '#fff'; g.beginPath();
+      g.moveTo(466, 248); g.lineTo(466, 292); g.lineTo(502, 270); g.fill();
+    }
+
+    sk.value = t;
+    tm.textContent = fmtTime(t) + ' / ' + l.d;
+  }
+
+  const setPlaying = state => {
+    playing = state;
+    pp.textContent = playing ? '❚❚' : '▶';
+    draw();
+  };
+
+  const toggle = () => {
+    if (!playing && t >= dur) t = 0;
+    setPlaying(!playing);
+  };
+
+  pp.onclick = toggle;
+  cv.onclick = toggle;
+  sk.oninput = e => { t = +e.target.value; draw(); };
+  $('#sp').onchange = e => { speed = +e.target.value; };
+  $('#fs').onclick = () => {
+    const scr = $('#scr');
+    if (document.fullscreenElement) document.exitFullscreen();
+    else if (scr.requestFullscreen) scr.requestFullscreen();
+  };
+
+  timer = setInterval(() => {
+    if (!playing) return;
+    t += 0.1 * speed;
+    if (t >= dur) {
+      t = dur;
+      finish();
+      setPlaying(false);
+      return;
+    }
+    draw();
+  }, 100);
+
+  draw();
+}
+
+// ===== Buy modal =====
+function buy(id) {
+  const c = COURSES.find(x => x.id === id);
+  if (!c) return;
+
+  $('#m-t').textContent = 'Buy ' + c.name;
+  $('#m-p').textContent =
+    fmt(c.price) + ' pay karke ' + c.lessons.length + ' video lessons unlock karo. (Demo payment, asli paisa nahi katega.)';
+  modal.classList.add('show');
+  $('#m-yes').focus();
+
+  $('#m-no').onclick = closeModal;
+  $('#m-yes').onclick = () => {
+    if (!bought.includes(id)) bought.push(id); 
+    save();
+    closeModal();
+    toast(c.name + ' unlocked!');
+    openCourse(id, 0);
+  };
+}
+
+function closeModal() {
+  modal.classList.remove('show');
+}
+
+// ===== Global events =====
+modal.addEventListener('click', e => { if (e.target === modal) closeModal(); }); // bahar click = band
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+app.addEventListener('click', e => {
+  const b = e.target.closest('button[data-act]');
+  if (!b) return;
+  b.dataset.act === 'buy' ? buy(b.dataset.id) : openCourse(b.dataset.id, 0);
+});
+
+$('#home').onclick = home;
+home();
+
+</script>
+</body>
+</html>

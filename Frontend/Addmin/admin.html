@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aakash VFX Studio — Admin</title>
+<link rel="stylesheet" href="admin.css">
+
+<script>
+  (async function () {
+    const token = localStorage.getItem('adminToken');
+    if (!token) { window.location.replace('../Login_page.html'); return; }
+    try {
+      const res = await fetch('http://localhost:5500/api/admin/verify', {
+        headers: { Authorization: 'Bearer ' + token }
+      });
+      if (!res.ok) throw new Error('Invalid token');
+    } catch (err) {
+      localStorage.removeItem('adminToken');
+      window.location.replace('../Login_page.html');
+    }
+  })();
+</script>
+</head>
+<body>
+<aside class="sidebar">
+  <div class="brand">
+    <div class="brand-dot"></div>
+    <div class="brand-name">ANIMATICS INSTITUTE</div>
+  </div>
+  <div class="nav-item active" data-view="overview"><span class="dotbar"></span>Overview</div>
+  <div class="nav-item" data-view="courses"><span class="dotbar"></span>Courses</div>
+  <div class="nav-item" data-view="timetable"><span class="dotbar"></span>Timetable</div>
+  <div class="nav-item" data-view="liveclass" id="nav-liveclass"><span class="dotbar"></span>Live Class</div>
+  <div class="nav-item" data-view="studentwork" id="nav-studentwork"><span class="dotbar"></span>Student Work</div>
+  <div class="nav-item" data-view="payments"><span class="dotbar"></span>Payments</div>
+  <div class="nav-item" data-view="students"><span class="dotbar"></span>Students</div>
+  <div class="nav-item" data-view="settings"><span class="dotbar"></span>Settings</div>
+  <div class="nav-item" id="admin-logout"><span class="dotbar"></span>Logout</div>
+  <div class="sidebar-foot">Preview build · changes are local to this session</div>
+</aside>
+<main>
+  <div class="topbar">
+    <div>
+      <h1 id="page-title">Overview</h1>
+      <p class="sub" id="page-sub">Summary of your course website</p>
+    </div>
+    <div class="save-pill" id="save-pill">Saved</div>
+  </div>
+  <!-- OVERVIEW -->
+  <section class="view active" id="view-overview">
+    <div class="stats">
+      <div class="stat"><div class="num" id="stat-courses">3</div><div class="lbl">Total courses</div></div>
+      <div class="stat"><div class="num" id="stat-students">—</div><div class="lbl">Total students</div></div>
+      <div class="stat"><div class="num" id="stat-today">—</div><div class="lbl">Logged in today</div></div>
+      <div class="stat"><div class="num" id="stat-online">—</div><div class="lbl">Online now</div></div>
+      <div class="stat"><div class="num" id="stat-new">—</div><div class="lbl">New this month</div></div>
+      <div class="stat"><div class="num">Rs 24,600</div><div class="lbl">Payment received</div></div>
+      <div class="stat"><div class="num">Rs 2,000</div><div class="lbl">Payment pending</div></div>
+    </div>
+    <div class="card">
+      <h2>Recent payments</h2>
+      <table>
+        <thead><tr><th>Student</th><th>Course</th><th>Amount</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>Rohan Patel</td><td>Unreal Engine Basics</td><td>Rs 2,500</td><td><span class="badge paid">Paid</span></td></tr>
+          <tr><td>Simran Kaur</td><td>3ds Max Crash Course</td><td>Rs 2,000</td><td><span class="badge pending">Pending</span></td></tr>
+          <tr><td>Aditya Rao</td><td>VFX Compositing</td><td>Rs 3,000</td><td><span class="badge paid">Paid</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- COURSES / CLASSES -->
+  <section class="view" id="view-courses">
+    <div class="card">
+      <h2>Courses &amp; classes</h2>
+      <div class="row-head"><div>Title</div>
+      <div>Description</div><div>Price (Rs)</div>
+      <div>Batch / timing</div>
+      <div></div></div>
+      <div class="course-list" id="course-list"></div>
+      <button class="add-btn" id="add-course">+ Add course / class</button>
+    </div>
+  </section>
+
+  <!-- TIMETABLE -->
+  <section class="view" id="view-timetable">
+    <div class="card">
+      <h2>Weekly timetable — click any cell to edit</h2>
+      <div class="tt-wrap">
+        <table class="tt" id="timetable"></table>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIVE CLASS -->
+  <section class="view" id="view-liveclass">
+    <div class="lc-grid">
+      <div class="lc-editor">
+        <section class="lc-box">
+          <h2><b>1</b>Box 1</h2>
+          <div class="form-row"><label for="lc-t1">Title <span id="ct1"></span></label><input class="field" id="lc-t1" maxlength="40"></div>
+          <div class="form-row"><label for="lc-d1">Description <span id="cd1"></span></label><textarea class="field" rows="3" id="lc-d1" maxlength="160"></textarea></div>
+        </section>
+        <section class="lc-box">
+          <h2><b>2</b>Box 2</h2>
+          <div class="form-row"><label for="lc-t2">Title <span id="ct2"></span></label><input class="field" id="lc-t2" maxlength="40"></div>
+          <div class="form-row"><label for="lc-d2">Description <span id="cd2"></span></label><textarea class="field" rows="3" id="lc-d2" maxlength="160"></textarea></div>
+        </section>
+        <section class="lc-box">
+          <h2><b>3</b>Box 3</h2>
+          <div class="form-row"><label for="lc-t3">Title <span id="ct3"></span></label><input class="field" id="lc-t3" maxlength="40"></div>
+          <div class="form-row"><label for="lc-d3">Description <span id="cd3"></span></label><textarea class="field" rows="3" id="lc-d3" maxlength="160"></textarea></div>
+        </section>
+        <div class="lc-actions">
+          <button class="add-btn" id="lc-save">Save boxes</button>
+          <button class="add-btn ghost" id="lc-reset" type="button">Reset</button>
+        </div>
+      </div>
+      <aside class="lc-preview">
+        <h3>Live preview</h3>
+        <p class="hint">This is how it will look to students on the page. It updates as you type.</p>
+        <div class="pcards" id="lc-preview"></div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- STUDENT WORK -->
+  <section class="view" id="view-studentwork">
+    <div class="card">
+      <h2>Student Work</h2>
+      <p class="sub" style="margin-bottom:18px">Yaha jo project daaloge wo website ke Student Work page pe sabko dikhega.</p>
+      <div id="swa-grid" class="swa-grid"></div>
+    </div>
+  </section>
+
+  <!-- PAYMENTS -->
+  <section class="view" id="view-payments">
+    <div class="card">
+      <h2>All payments</h2>
+      <table>
+        <thead><tr><th>Student</th><th>Course</th><th>Amount</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>Rohan Patel</td><td>Unreal Engine Basics</td><td>Rs 2,500</td><td><span class="badge paid">Paid</span></td></tr>
+          <tr><td>Simran Kaur</td><td>3ds Max Crash Course</td><td>Rs 2,000</td><td><span class="badge pending">Pending</span></td></tr>
+          <tr><td>Aditya Rao</td><td>VFX Compositing</td><td>Rs 3,000</td><td><span class="badge paid">Paid</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- STUDENTS (live data from server) -->
+  <section class="view" id="view-students">
+    <div class="card">
+      <h2>Students <span id="students-count"></span></h2>
+      <div class="tt-wrap">
+        <table>
+          <thead><tr><th>Name</th><th>Email</th><th>Joined</th><th>Last login</th><th>Status</th></tr></thead>
+          <tbody id="students-body"><tr><td colspan="5">Loading…</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- SETTINGS -->
+  <section class="view" id="view-settings">
+    <div class="card">
+      <h2>Site settings</h2>
+      <div class="form-row"><label>Studio name</label><input class="field" value="Aakash VFX Studio"></div>
+      <div class="form-row"><label>Tagline</label><input class="field" value="Learn. Create. Build Your Future."></div>
+      <div class="form-row"><label>Home page description</label><textarea class="field" rows="3">Learn directly from real industry experience through live classes, practical training, hands-on projects, and personal guidance all, designed to help you build skills with confidence.</textarea></div>
+      <button class="add-btn">Save settings</button>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<!-- STUDENT WORK: popup form -->
+<div id="swa-modal" class="swa-modal swa-hidden">
+  <form id="swa-form" class="swa-box">
+    <h3 id="swa-mt"></h3>
+    <input id="swa-t" placeholder="Project title" maxlength="100" required>
+    <input id="swa-s" placeholder="Student name" maxlength="60" required>
+    <textarea id="swa-d" placeholder="Short description" rows="3" maxlength="500"></textarea>
+    <input id="swa-l" type="url" placeholder="Video / project link (optional)">
+    <label>Thumbnail image <input id="swa-i" type="file" accept="image/*"></label>
+    <p id="swa-err" class="swa-err"></p>
+    <div class="swa-row">
+      <button type="button" class="swa-btn swa-ghost" id="swa-cancel">Cancel</button>
+      <button type="submit" class="swa-btn">Save</button>
+    </div>
+  </form>
+</div>
+
+
+<style>
+  .swa-grid, .swa-grid * , .swa-modal, .swa-modal * { box-sizing: border-box; }
+
+  :root {
+    --swa-bg: #0e0e18;
+    --swa-bg-deep: #07070c;
+    --swa-border: #25253a;
+    --swa-accent: #6c5cff;
+    --swa-accent-hover: #7d6fff;
+    --swa-cyan: #22b8ff;
+    --swa-text: #fff;
+    --swa-muted: #9aa3b5;
+    --swa-danger: #e5484d;
+  }
+  .swa-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 18px;
+  }
+
+  .swa-slot {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    border-radius: 16px;
+    overflow: hidden;
+    background: var(--swa-bg);
+    transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+  }
+
+  /* Empty slot */
+  .swa-slot.swa-empty {
+    border: 1.5px dashed var(--swa-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #8fa0ff;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-align: center;
+    padding: 10px;
+    cursor: pointer;
+  }
+  .swa-slot.swa-empty:hover {
+    background: #12121f;
+    border-color: var(--swa-accent);
+    color: #fff;
+    transform: translateY(-3px);
+  }
+
+  /* Filled slot */
+  .swa-slot.swa-filled { border: 1px solid var(--swa-border); }
+  .swa-slot.swa-filled:hover {
+    transform: translateY(-4px);
+    border-color: var(--swa-accent);
+    box-shadow: 0 10px 30px rgba(108, 92, 255, .25);
+  }
+
+  .swa-slot img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform .4s ease;
+  }
+  .swa-slot.swa-filled:hover img { transform: scale(1.05); }
+
+  .swa-noimg {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #1a1a3a, #0a0a14);
+  }
+
+  .swa-info {
+    position: absolute;
+    inset: auto 0 0 0;
+    padding: 48px 14px 14px;
+    background: linear-gradient(transparent, rgba(0, 0, 0, .92));
+  }
+  .swa-info h4 {
+    margin: 0 0 4px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--swa-text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .swa-info .swa-by { font-size: 12px; color: var(--swa-cyan); }
+
+  .swa-tag {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--swa-text);
+    background: rgba(0, 0, 0, .55);
+    backdrop-filter: blur(6px);
+    padding: 4px 10px;
+    border-radius: 10px;
+  }
+  .swa-acts {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    display: flex;
+    gap: 6px;
+    opacity: 0;
+    transition: opacity .2s ease;
+  }
+  .swa-slot:hover .swa-acts,
+  .swa-slot:focus-within .swa-acts { opacity: 1; }
+
+  .swa-acts button {
+    border: 0;
+    padding: 6px 12px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-family: inherit;
+    cursor: pointer;
+    background: rgba(29, 29, 51, .9);
+    color: var(--swa-text);
+    transition: background .2s ease;
+  }
+  .swa-acts button:hover { background: #2a2a4a; }
+  .swa-acts .swa-del { background: var(--swa-danger); }
+  .swa-acts .swa-del:hover { background: #f05a5f; }
+
+  /* Touch devices: hover nahi hota, isliye buttons hamesha dikhao */
+  @media (hover: none) { .swa-acts { opacity: 1; } }
+
+  /* ---------- Modal ---------- */
+  .swa-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, .75);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 9999;
+    overflow-y: auto;
+  }
+  .swa-hidden { display: none !important; }
+
+  .swa-box {
+    background: var(--swa-bg);
+    border: 1px solid var(--swa-border);
+    border-radius: 16px;
+    padding: 24px;
+    width: 100%;
+    max-width: 440px;
+    max-height: 100%;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    color: var(--swa-text);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, .5);
+  }
+
+  .swa-box label {
+    font-size: 12px;
+    color: var(--swa-muted);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .swa-box input,
+  .swa-box textarea {
+    width: 100%;
+    background: var(--swa-bg-deep);
+    border: 1px solid var(--swa-border);
+    color: var(--swa-text);
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: inherit;
+    transition: border-color .2s ease, box-shadow .2s ease;
+  }
+  .swa-box textarea { resize: vertical; min-height: 80px; }
+  .swa-box input:focus,
+  .swa-box textarea:focus {
+    outline: none;
+    border-color: var(--swa-accent);
+    box-shadow: 0 0 0 3px rgba(108, 92, 255, .25);
+  }
+
+  .swa-row { display: flex; justify-content: flex-end; gap: 10px; }
+
+  .swa-btn {
+    background: var(--swa-accent);
+    color: #fff;
+    border: 1px solid transparent;
+    padding: 9px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background .2s ease, transform .1s ease;
+  }
+  .swa-btn:hover { background: var(--swa-accent-hover); }
+  .swa-btn:active { transform: scale(.97); }
+  .swa-btn:disabled { opacity: .5; cursor: not-allowed; }
+
+  .swa-btn.swa-ghost {
+    background: transparent;
+    border-color: var(--swa-border);
+    color: #ccd;
+  }
+  .swa-btn.swa-ghost:hover { background: #17172a; }
+
+  .swa-err { color: #ff6b6b; font-size: 12px; min-height: 16px; }
+
+  @media (max-width: 480px) {
+    .swa-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .swa-box { padding: 18px; }
+  }
+</style>
+
+<script src="admin.js"></script>
+<script src="course-content.js"></script>
+<script src="devices.js"></script>
+
+<script>
+  document.getElementById('admin-logout').addEventListener('click', () => {
+    localStorage.removeItem('adminToken');
+    window.location.href = '../Login_page.html';
+  });
+</script>
+
+<script>
+(function () {
+  const API = 'http://localhost:5500';
+  const LS_KEY = 'lcBoxes';
+  const defaults = [
+    { title: '2 Live Sessions / Week', text: 'Live instructor-led classes, three days a week, with real-time screen-share, Q&A, and live problem-solving.' },
+    { title: 'Every Class Recorded', text: "Can't make a session? Every live class is recorded and uploaded within 24 hours — revisit anytime." },
+    { title: 'Direct Feedback', text: 'Weekly project reviews and direct feedback on your work — not just pre-recorded content with no interaction.' }
+  ];
+  const $ = id => document.getElementById(id);
+  const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  let lastSaved = null;
+
+  function toast(msg, isErr) {
+    const t = $('toast');
+    t.textContent = msg;
+    t.className = 'toast show' + (isErr ? ' err' : '');
+    clearTimeout(toast.t);
+    toast.t = setTimeout(() => t.className = 'toast', 2800);
+  }
+
+  function readBoxes() {
+    return [1, 2, 3].map(i => ({ title: $('lc-t' + i).value.trim(), text: $('lc-d' + i).value.trim() }));
+  }
+
+  function renderPreview() {
+    const boxes = readBoxes();
+    $('lc-preview').innerHTML = boxes.map(b =>
+      `<div class="pcard"><h4>${esc(b.title) || 'Title goes here'}</h4><p>${esc(b.text) || 'Description goes here'}</p></div>`).join('');
+    [1, 2, 3].forEach(i => {
+      $('ct' + i).textContent = $('lc-t' + i).value.length + '/40';
+      $('cd' + i).textContent = $('lc-d' + i).value.length + '/160';
+    });
+  }
+
+  function fill(boxes) {
+    boxes.forEach((b, i) => {
+      $('lc-t' + (i + 1)).value = b.title;
+      $('lc-d' + (i + 1)).value = b.text;
+    });
+    renderPreview();
+  }
+
+  document.getElementById('nav-liveclass').addEventListener('click', () => {
+    $('page-title').textContent = 'Live Class';
+    $('page-sub').textContent = 'Edit the 3 boxes on the Live Class page';
+  });
+
+  [1, 2, 3].forEach(i => {
+    $('lc-t' + i).addEventListener('input', renderPreview);
+    $('lc-d' + i).addEventListener('input', renderPreview);
+  });
+
+  async function loadBoxes() {
+    let boxes = defaults;
+    try {
+      const res = await fetch(API + '/api/liveclass-boxes');
+      const data = await res.json();
+      if (Array.isArray(data.boxes) && data.boxes.length === 3) boxes = data.boxes;
+    } catch (e) {
+      try {
+        const local = JSON.parse(localStorage.getItem(LS_KEY));
+        if (Array.isArray(local) && local.length === 3) boxes = local;
+      } catch (e2) {}
+    }
+    lastSaved = boxes;
+    fill(boxes);
+  }
+
+  $('lc-reset').addEventListener('click', () => { if (lastSaved) fill(lastSaved); });
+
+  $('lc-save').addEventListener('click', async () => {
+    const boxes = readBoxes();
+    localStorage.setItem(LS_KEY, JSON.stringify(boxes));
+    try {
+      const res = await fetch(API + '/api/liveclass-boxes', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: 'Bearer ' + localStorage.getItem('adminToken')
+        },
+        body: JSON.stringify({ boxes })
+      });
+      if (!res.ok) throw new Error('server ' + res.status);
+      lastSaved = boxes;
+      toast('Saved ✓ Live Class boxes updated');
+    } catch (e) {
+      toast('Could not save to the server (' + e.message + '). Saved in this browser only for now.', true);
+    }
+  });
+
+  loadBoxes();
+})();
+</script>
+
+<!-- STUDENT WORK: add / edit / delete -->
+<script>
+(function () {
+  const API = 'http://localhost:5500';
+  const MIN_SLOTS = 6;
+  const $ = (id) => document.getElementById(id);
+  const token = () => localStorage.getItem('adminToken');
+  let projects = [], editing = null, slotNo = null;
+
+  function toast(msg, isErr) {
+    const t = $('toast');
+    t.textContent = msg;
+    t.className = 'toast show' + (isErr ? ' err' : '');
+    clearTimeout(toast.t);
+    toast.t = setTimeout(() => (t.className = 'toast'), 2800);
+  }
+
+  async function load() {
+    try { projects = await (await fetch(API + '/api/student-work')).json(); } catch (e) { projects = []; }
+    render();
+  }
+
+  function render() {
+    const grid = $('swa-grid');
+    grid.innerHTML = '';
+    const max = Math.max(MIN_SLOTS, ...projects.map((p) => p.slot));
+    let allFilled = true;
+    for (let n = 1; n <= max; n++) {
+      const p = projects.find((x) => x.slot === n);
+      if (!p) allFilled = false;
+      grid.appendChild(p ? filled(p) : empty(n));
+    }
+    if (allFilled) grid.appendChild(empty(max + 1));
+  }
+
+  function empty(n) {
+    const d = document.createElement('div');
+    d.className = 'swa-slot swa-empty';
+    d.textContent = '+ ADD PROJECT (SLOT ' + String(n).padStart(2, '0') + ')';
+    d.onclick = () => openForm(null, n);
+    return d;
+  }
+
+  function filled(p) {
+    const d = document.createElement('div');
+    d.className = 'swa-slot swa-filled';
+
+    if (p.image) {
+      const im = document.createElement('img');
+      im.src = API + p.image;
+      im.alt = p.title;
+      d.appendChild(im);
+    } else {
+      const ph = document.createElement('div');
+      ph.className = 'swa-noimg';
+      d.appendChild(ph);
+    }
+
+    const tag = document.createElement('div');
+    tag.className = 'swa-tag';
+    tag.textContent = 'SLOT ' + String(p.slot).padStart(2, '0');
+
+    const info = document.createElement('div');
+    info.className = 'swa-info';
+    const h = document.createElement('h4'); h.textContent = p.title;
+    const by = document.createElement('div'); by.className = 'swa-by'; by.textContent = 'by ' + p.studentName;
+    info.append(h, by);
+
+    const acts = document.createElement('div');
+    acts.className = 'swa-acts';
+    const e = document.createElement('button'); e.textContent = 'Edit'; e.onclick = () => openForm(p, p.slot);
+    const x = document.createElement('button'); x.textContent = 'Delete'; x.className = 'swa-del'; x.onclick = () => del(p);
+    acts.append(e, x);
+
+    d.append(tag, info, acts);
+    return d;
+  }
+
+  function openForm(p, n) {
+    editing = p; slotNo = n;
+    $('swa-mt').textContent = p ? 'Edit Project' : 'Add Project (Slot ' + n + ')';
+    $('swa-t').value = p ? p.title : '';
+    $('swa-s').value = p ? p.studentName : '';
+    $('swa-d').value = p ? p.description : '';
+    $('swa-l').value = p ? p.link : '';
+    $('swa-i').value = '';
+    $('swa-err').textContent = '';
+    $('swa-modal').classList.remove('swa-hidden');
+  }
+
+  $('swa-cancel').onclick = () => $('swa-modal').classList.add('swa-hidden');
+
+  $('swa-form').onsubmit = async (e) => {
+    e.preventDefault();
+    const fd = new FormData();
+    fd.append('title', $('swa-t').value);
+    fd.append('studentName', $('swa-s').value);
+    fd.append('description', $('swa-d').value);
+    fd.append('link', $('swa-l').value);
+    if (!editing) fd.append('slot', slotNo);
+    if ($('swa-i').files[0]) fd.append('image', $('swa-i').files[0]);
+    try {
+      const r = await fetch(API + '/api/student-work' + (editing ? '/' + editing._id : ''), {
+        method: editing ? 'PUT' : 'POST',
+        headers: { Authorization: 'Bearer ' + token() },
+        body: fd
+      });
+      const data = await r.json();
+      if (!r.ok) throw new Error(data.message || 'Error');
+      $('swa-modal').classList.add('swa-hidden');
+      toast('Saved ✓ Student Work updated');
+      load();
+    } catch (err) {
+      $('swa-err').textContent = err.message;
+    }
+  };
+
+  async function del(p) {
+    if (!confirm('"' + p.title + '" delete karna hai?')) return;
+    try {
+      const r = await fetch(API + '/api/student-work/' + p._id, {
+        method: 'DELETE',
+        headers: { Authorization: 'Bearer ' + token() }
+      });
+      if (!r.ok) {
+        const d = await r.json().catch(() => ({}));
+        throw new Error(d.message || 'Delete nahi hua');
+      }
+      toast('Deleted ✓');
+      load();
+    } catch (err) {
+      toast(err.message, true);
+    }
+  }
+
+  // sidebar pe click karne par title set karo aur projects load karo
+  $('nav-studentwork').addEventListener('click', () => {
+    $('page-title').textContent = 'Student Work';
+    $('page-sub').textContent = 'Add, edit or delete projects shown on the Student Work page';
+    load();
+  });
+
+  load();
+})();
+</script>
+</body>
+</html>
